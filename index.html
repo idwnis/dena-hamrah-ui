@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dena Hamrah store prototype</title>
+<meta name="claude:search" content="A clickable prototype of a Persian right-to-left online phone store, with a homepage of product banners, a phone category page with working filters, product pages with variant pickers, delivery dates and instalment estimates, a cart, a four-step checkout, and a wholesale page. It looks like a clean white storefront with navy and yellow accents and real phone photos. Also: e-commerce UI mockup, storefront redesign, RTL shop template.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2058%2060%22%3E%3Cpath%20fill%3D%22%234f6f9c%22%20d%3D%22M4.5%200H18C20%203%2021.6%206.5%2021.6%2010.6H4.5Z%22/%3E%3Cpath%20fill%3D%22%23163a6b%22%20d%3D%22M20%200H34C43%200%2050%207%2050.6%2017C51%2024%2050%2028%2048.4%2031.5C47.5%2024%2044.5%2016.5%2038%2013C33%2011%2027.5%2011%2025.2%209C23%207%2021.5%203.5%2020%200Z%22/%3E%3Cpath%20fill%3D%22%2300152f%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4.5%2014H35C39.5%2014.5%2043%2019%2043.8%2032C42%2028%2039%2024.5%2035%2023.5H15V50.5H30C38%2050.5%2046%2044%2050.2%2033C51.5%2029%2051.5%2020%2051.8%2012.5C55%2017%2057.5%2025%2057.3%2032C57%2047%2047%2059%2033%2059.3H4.5Z%22/%3E%3Ccircle%20cx%3D%2225.8%22%20cy%3D%2254.5%22%20r%3D%222.7%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<meta name="description" content="دنا همراه، واردکننده رسمی موبایل در شیراز: گوشی رجیستر شده با ۱۸ ماه گارانتی شرکتی، ارسال همان روز در شیراز و تحویل حضوری">
+<link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{color-scheme:light;--brand:var(--navy);--navy:#00152f;--navy2:#0b2447;--navy3:#163a6b;--yel:#ffcb05;--yel2:#ffe27a;--ink:#00152f;--mute:#5b6678;--line:#e3e7ee;--soft:#f3f5f8;--soft2:#e9edf3;--grn:#0f7a55;--grnbg:#e6f4ee;--red:#c8281e;--redbg:#fdecea;--r:12px;--shadow:0 1px 2px rgba(0,21,47,.06),0 8px 24px -12px rgba(0,21,47,.18)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img{max-width:100%;height:auto;display:block}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.s{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--navy3);outline-offset:2px;border-radius:8px}
+.strip :focus-visible,footer :focus-visible,.deal :focus-visible,.hamb :focus-visible,.s1 :focus-visible,.mpromo:focus-visible{outline-color:var(--yel)}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* instalments are an optional module */
+html:not(.bnpl-on) .bnpl{display:none!important}
+.protobn{color:var(--yel);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* category placeholder */
+.emptyst .ci{display:grid;place-items:center;margin-bottom:12px}
+.emptyst .ci svg{width:64px;height:64px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.emptyst .ci svg .f{fill:var(--yel);stroke:none}
+.emptyst p{margin:0 auto 16px;max-width:44ch}
+
+/* shop panel list */
+.shopl{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px}
+.shopl li{display:flex;gap:12px;align-items:flex-start}
+.shopl svg{color:var(--yel);margin-top:4px}
+
+/* header */
+.strip{background:var(--navy);color:#c7d2e1;font-size:14px}
+.strip .wrap{display:flex;gap:16px;align-items:center;min-height:36px}
+.strip b{color:var(--yel);font-weight:600}
+.strip .sp{flex:1}
+.strip a{display:inline-flex;align-items:center;gap:8px}
+.strip a:hover{color:#fff}
+.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;gap:8px;flex:none;color:var(--brand)}
+.logo .mk{width:40px;height:42px;flex:none}
+.logo .wm{display:flex;flex-direction:column;font-weight:700;font-size:20px;line-height:1.05;letter-spacing:0}
+.logo .wm{width:max-content}
+.logo .wm .en{display:block;width:100%;contain:inline-size;aspect-ratio:100/11;height:auto;margin-top:4px;overflow:visible;fill:currentColor;direction:ltr;font:700 11px Vazirmatn,sans-serif}
+.logo .tag{font-size:12px;font-weight:500;color:var(--mute);border-inline-start:1px solid var(--line);padding-inline-start:12px;margin-inline-start:4px;line-height:1.5;max-width:9em}
+.sbox{flex:1;max-width:620px;position:relative}
+.sbox .in{display:flex;align-items:center;gap:8px;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:0 16px;height:48px;transition:border-color .15s,background .15s}
+.sbox .in:focus-within{background:#fff;border-color:var(--navy)}
+.sbox input{flex:1;border:0;background:none;outline:0;font-size:16px;height:100%}
+.sdrop{position:absolute;inset-inline:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none;z-index:60;max-height:70vh;overflow:auto}
+.sbox.open .sdrop{display:block}
+.sdrop h6{margin:8px 8px;font-size:12px;color:var(--mute);font-weight:600}
+.sdrop .sr2{display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px}
+.sdrop .sr2:hover,.sdrop .sr2.hi{background:var(--soft)}
+.sdrop .sr2 img{width:44px;height:44px;border-radius:8px;background:var(--soft);mix-blend-mode:multiply;object-fit:contain}
+.sdrop .sr2 .t{flex:1;font-size:14px;line-height:1.5}
+.sdrop .sr2 .pr{font-weight:600;font-size:14px;white-space:nowrap}
+.sdrop .tags{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 8px}
+.sdrop .tags button{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.sdrop .empty{padding:16px 8px;font-size:14px}
+.hact{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.hbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:12px;font-weight:600;font-size:14px;position:relative}
+.hbtn:hover{background:var(--soft)}
+.hbtn.out{border:1.5px solid var(--line)}
+.cnt{position:absolute;top:4px;right:4px;min-width:20px;height:20px;border-radius:999px;background:var(--yel);color:var(--navy);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+.cnt:empty{display:none}
+.nrow{display:flex;align-items:center;gap:4px;min-height:48px;font-size:14px;font-weight:500}
+.nrow>a,.nrow>.mm>button{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.nrow>a:hover,.nrow>.mm>button:hover{background:var(--soft)}
+.nrow .div{width:1px;height:20px;background:var(--line);margin:0 8px}
+.nrow .hl{color:var(--navy);font-weight:600}
+
+.mm{position:relative}
+.mm>button{font-weight:600}
+.mpanel{position:absolute;top:100%;right:0;width:min(860px,92vw);background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:var(--shadow);display:none;grid-template-columns:220px 1fr 220px;overflow:hidden;z-index:50}
+.mm.open .mpanel{display:grid}
+@media (hover:hover){.mm:hover .mpanel{display:grid}}
+.mcats{background:var(--soft);padding:8px 0}
+.mcats a{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:14px}
+.mcats a.on{background:#fff;font-weight:600;box-shadow:inset -3px 0 0 var(--yel)}
+.mbody{padding:16px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-content:start}
+.mbody h5{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.mbody a{display:block;padding:4px 0;font-size:14px}
+.mbody a:hover{color:var(--navy3);text-decoration:underline}
+.mpromo{background:var(--navy);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.mpromo img{width:120px;margin:8px auto 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.mpromo b{font-size:16px}
+.mpromo span{font-size:14px;color:#c7d2e1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .1s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.y{background:var(--yel);color:var(--navy)}
+.btn.y:hover{background:#ffd632}
+.btn.n{background:var(--navy);color:#fff}
+.btn.n:hover{background:var(--navy2)}
+.btn.o{border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.btn.o:hover{background:var(--soft)}
+.btn.g{background:var(--grn);color:#fff}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:8px}
+.lnk{color:var(--navy3);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.lnk:hover{text-decoration:underline}
+
+/* sections */
+section.s{padding-block:clamp(24px,3vw,40px)}
+.sh{display:flex;align-items:end;gap:16px;margin-bottom:16px}
+.sh h1,.sh h2{margin:0;font-size:clamp(20px,2.2vw,24px);font-weight:600;line-height:1.3}
+.sh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sh .sp{flex:1}
+.sh .arr{display:flex;gap:8px}
+.arrb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff}
+.arrb:hover{border-color:var(--navy)}
+
+/* hero */
+.herogrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:16px;padding-top:16px}
+.slider{position:relative;border-radius:20px;overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-height:clamp(300px,31vw,420px);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;padding:clamp(24px,3.6vw,48px)}
+.slide .tx{position:relative;z-index:2}
+.slide .eyb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.slide h2{margin:0;font-size:clamp(32px,3.6vw,48px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.slide p{margin:8px 0 0;font-size:clamp(14px,1.3vw,16px);max-width:34ch}
+.slide .pr{display:flex;align-items:baseline;gap:8px;margin-top:16px;flex-wrap:wrap}
+.slide .pr b{font-size:clamp(24px,2.4vw,32px);font-weight:600}
+.slide .pr s{opacity:.6;font-size:16px}
+.slide .cta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.slide .art{position:relative;height:100%;display:grid;place-items:center}
+.slide .art img{position:relative;z-index:1;height:clamp(230px,27vw,360px);width:auto;max-width:none}
+.s1{background:radial-gradient(120% 90% at 22% 55%,#1e3f70 0,#0b2447 38%,#00152f 75%);color:#fff}
+.s1 .eyb{background:rgba(255,255,255,.1);color:#fff}
+
+.s1 .art img{filter:drop-shadow(0 30px 38px rgba(0,0,0,.55))}
+.s2{background:var(--yel);color:var(--navy)}
+.s2 .eyb{background:var(--navy);color:#fff}
+.s2 .fan{position:relative;width:100%;height:clamp(230px,27vw,360px)}
+.s2 .fan img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 18px 22px rgba(0,21,47,.35))}
+.s2 .fan img:nth-child(1){left:0;transform:rotate(-9deg);height:70%}
+.s2 .fan img:nth-child(2){left:20%;z-index:2;height:86%}
+.s2 .fan img:nth-child(3){left:44%;transform:rotate(8deg);height:70%}
+.clockb{position:absolute;top:0;right:auto;left:62%;z-index:3;width:clamp(86px,9vw,116px);aspect-ratio:1;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.2;box-shadow:0 10px 24px -8px rgba(0,21,47,.6)}
+.clockb b{font-size:clamp(20px,2.2vw,32px);font-weight:600;color:var(--yel)}
+.clockb small{font-size:12px}
+.route{position:absolute;inset:auto 0 6% 0;height:2px;border-top:3px dashed rgba(0,21,47,.35)}
+.s3{background:linear-gradient(135deg,#eef3fa,#dfe8f5);color:var(--navy)}
+.s3 .eyb{background:#fff;color:var(--navy)}
+
+.s3 .art img{filter:drop-shadow(0 26px 30px rgba(0,21,47,.35))}
+.s3 .mon{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px 16px;margin-top:12px;font-size:14px;box-shadow:var(--shadow)}
+.s3 .mon b{font-size:20px}
+.dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots button{width:8px;height:8px;border-radius:4px;background:rgba(127,140,160,.55);transition:width .2s}
+.dots button.on{width:24px;background:var(--yel)}
+.slnav{position:absolute;bottom:12px;left:16px;display:flex;gap:8px;z-index:3}
+.slnav button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--navy)}
+.minis{display:grid;gap:16px;grid-template-rows:1fr 1fr}
+.mini{border-radius:20px;padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:152px}
+.mini h3{margin:0;font-size:20px;font-weight:600;line-height:1.35;max-width:56%}
+.mini p{margin:4px 0 8px;font-size:14px;max-width:56%}
+.mini img{position:absolute;left:2%;bottom:-14%;width:40%;height:auto;max-width:200px;filter:drop-shadow(0 14px 18px rgba(0,21,47,.3))}
+.mini .lnk{color:inherit}
+.m1{background:#d8eeea;color:#0b3b36}
+.m2{background:#eceef1;color:var(--navy)}
+.m2 img{width:34%;bottom:-8%}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:#fff}
+.trust div{display:flex;align-items:center;gap:12px;padding:16px 16px}
+.trust div+div{border-inline-start:1px solid var(--line)}
+.trust .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--navy)}
+.trust b{display:block;font-size:14px;line-height:1.4;color:var(--ink)}
+.trust span{font-size:12px;color:var(--mute);line-height:1.5}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:16px;background:var(--soft);text-align:center;font-size:14px;font-weight:600;transition:background .15s}
+.cat:hover{background:var(--soft2)}
+.cat .ci{height:64px;display:grid;place-items:center}
+.cat .ci svg{width:64px;height:64px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cat .ci svg .f{fill:var(--yel);stroke:none}
+
+/* rails & cards */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 5*16px)/6));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;transition:border-color .15s}
+.pc:hover{border-color:#b9c3d3}
+.pc .cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.callp{position:relative;z-index:2}
+.wcard{position:relative;display:grid}
+.wcard .bdg{max-width:calc(100% - 64px)}
+.unw{position:absolute;top:16px;left:16px;z-index:3;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:var(--shadow)}
+.unw svg.i{fill:var(--red)}
+.pc .im{aspect-ratio:1;background:var(--soft);border-radius:8px;display:grid;place-items:center;overflow:hidden;position:relative}
+.pc .im img{width:86%;mix-blend-mode:multiply}
+
+.bdg{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;z-index:2}
+.bdg span{font-size:12px;font-weight:600;border-radius:8px;padding:1px 8px}
+.bdg .d{background:var(--red);color:#fff}
+.bdg .t{background:#fff;color:var(--grn);border:1px solid #bfe3d2}
+.bdg .c{background:var(--navy);color:#fff}
+.pc .nm{font-weight:600;font-size:14px;line-height:1.6;min-height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;background:var(--soft);border-radius:8px;padding:0 8px;color:var(--ink);white-space:nowrap}
+.cdots{display:flex;gap:4px;align-items:center}
+.cdots i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.pc .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc .reg{font-size:12px;color:var(--grn);font-weight:600}
+.prc{display:flex;flex-direction:column;align-items:flex-end;margin-top:auto}
+.prc .w{min-height:24px;display:flex;gap:8px;align-items:center;font-size:12px}
+.prc .w s{color:var(--mute)}
+.prc .w em{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:0 8px;font-weight:600;font-size:12px}
+.prc b{font-size:16px;font-weight:600}
+.prc b small{font-size:12px;font-weight:500;margin-inline-start:4px}
+.prc .fr{min-height:20px;font-size:12px;color:var(--mute);font-weight:500}
+.mon2{font-size:12px;color:var(--navy3);text-align:left;font-weight:500}
+.callp{display:flex;gap:8px;margin-top:auto}
+.callp a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:8px;font-size:12px;font-weight:600;min-height:40px}
+.callp .t1{background:var(--navy);color:#fff}
+.callp .t2{background:#e7f6ee;color:var(--grn)}
+
+/* deal band */
+.deal{background:var(--navy);color:#fff;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr);align-items:center;gap:20px;padding:clamp(20px,3vw,36px);position:relative;overflow:hidden}
+
+.deal .ph{position:relative;display:grid;place-items:center}
+.deal .ph img{height:clamp(220px,24vw,300px);filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+.deal h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.25}
+.deal .lb{display:inline-flex;gap:8px;align-items:center;color:var(--yel);font-weight:600;font-size:14px;margin-bottom:8px}
+.deal .sp2{font-size:14px;color:#c7d2e1;margin-top:8px}
+.cd{display:flex;gap:8px;direction:ltr;justify-content:flex-end;margin-bottom:16px}
+.cd div{background:rgba(255,255,255,.1);border-radius:12px;min-width:62px;padding:8px 8px;text-align:center}
+.cd b{display:block;font-size:24px;font-weight:600;line-height:1.1}
+.cd small{font-size:12px;color:#c7d2e1}
+.deal .pz{text-align:left}
+.deal .pz s{color:#9fb0c9}
+.deal .pz em{font-style:normal;background:var(--red);border-radius:8px;padding:1px 8px;font-weight:600;font-size:14px;margin-inline-start:8px}
+.deal .pz b{display:block;font-size:clamp(24px,2.8vw,40px);font-weight:600;margin:4px 0 12px}
+
+/* bands */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bnr{border-radius:20px;min-height:220px;padding:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;position:relative;overflow:hidden}
+.bnr h3{margin:0;font-size:clamp(24px,2.2vw,32px);font-weight:600;line-height:1.3}
+.bnr p{margin:8px 0 16px;font-size:14px}
+.bnr .im2{position:relative;height:100%;display:grid;place-items:center}
+.bnr .im2 img{height:210px;filter:drop-shadow(0 18px 22px rgba(0,21,47,.3))}
+.b1{background:#dcebd6;color:#14331b}
+
+.b2{background:#cfe9e4;color:#0b3b36}
+
+.budget{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bud{border:1.5px solid var(--line);border-radius:16px;padding:16px 16px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.bud:hover{border-color:var(--navy)}
+.bud small{color:var(--mute);font-size:12px}
+.bud b{font-size:20px;font-weight:600}
+.bud span{font-size:12px;color:var(--navy3);font-weight:600;margin-top:8px}
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.brand{border:1px solid var(--line);border-radius:16px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:20px;letter-spacing:.02em}
+.brand small{font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
+.brand:hover{border-color:var(--navy)}
+.reg2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--soft);border-radius:20px;padding:clamp(24px,3vw,40px)}
+.reg2 h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.3}
+.steps{display:grid;gap:8px;counter-reset:st}
+.steps div{background:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:14px}
+.steps div::before{counter-increment:st;content:counter(st,persian);width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.code{flex:none;font-family:ui-monospace,Menlo,monospace;background:var(--yel);border-radius:8px;padding:0 8px;font-weight:600}
+.aqsat{background:var(--yel);border-radius:20px;padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;position:relative;overflow:hidden}
+.aqsat h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.3}
+.aqsat .calc{background:#fff;border-radius:16px;padding:16px;box-shadow:0 14px 30px -18px rgba(0,21,47,.45)}
+.mrow{display:flex;gap:8px;margin:8px 0 12px}
+.mrow button{flex:1;border:1.5px solid var(--line);border-radius:8px;min-height:40px;font-weight:600}
+.mrow button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.calc .res{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px}
+.calc .res b{font-size:24px;font-weight:600}
+.calc select{width:100%;height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;font-size:16px}
+.hamb{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;overflow:hidden}
+.hamb h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.3}
+.hamb ul{list-style:none;padding:0;margin:16px 0 16px;display:grid;gap:8px;font-size:14px}
+.hamb li{display:flex;gap:8px;align-items:center}
+.hamb li svg{color:var(--yel)}
+.hamb .psheet{background:#fff;color:var(--navy);border-radius:16px;padding:16px;font-size:14px;box-shadow:0 24px 40px -20px #000}
+.hamb .psheet div{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
+.hamb .psheet div:last-child{border:0}
+.blur{filter:blur(4px);user-select:none}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shop .a{padding:clamp(24px,3vw,40px)}
+.shop .b{background:var(--navy);color:#fff;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.shop h3{margin:0 0 8px;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.3}
+.shop .ad{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:8px}
+.storefront{position:relative;height:200px}
+
+/* footer */
+footer{background:var(--navy);color:#c7d2e1;margin-top:48px;font-size:14px}
+footer .tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #1d3355}
+footer .tr div{display:flex;gap:12px;align-items:center;padding:24px 8px}
+footer .tr svg{color:var(--yel);width:30px;height:30px}
+footer .tr b{color:#fff;display:block}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px;padding-block:32px}
+footer h4{color:#fff;margin:0 0 8px;font-size:16px}
+footer .cols a{display:block;padding:4px 0}
+footer .cols a:hover{color:#fff}
+footer .seals{display:flex;gap:8px;margin-top:12px}
+footer .seals span{width:78px;height:88px;background:#fff;border-radius:12px;color:var(--navy);display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;line-height:1.5;padding:8px}
+footer .seals span.p{background:transparent;border:1.5px dashed #3a5478;color:#9fb0c9}
+footer .bot{border-top:1px solid #1d3355;padding-block:16px;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer .cols .flogo{background:#fff;border-radius:12px;padding:8px 16px;display:inline-flex}
+.soc{display:flex;gap:8px;margin-top:8px}
+.soc a{width:40px;height:40px;border-radius:8px;background:#0b2447;display:grid;place-items:center}
+.soc a:hover{background:#163a6b;color:#fff}
+
+/* category page */
+.crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute);padding:16px 0 8px;align-items:center}
+.crumb a:hover{color:var(--navy)}
+.plp{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.fpanel{position:sticky;top:140px;border:1px solid var(--line);border-radius:16px;max-height:calc(100vh - 160px);overflow:auto}
+.fpanel .fh{display:flex;justify-content:space-between;align-items:center;padding:16px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.fsw{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;gap:8px;cursor:pointer}
+.sw{width:42px;height:24px;border-radius:12px;background:#cfd6e1;position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;right:3px;transition:right .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+input:checked+.sw{background:var(--grn)}
+input:checked+.sw::after{right:21px}
+details.fg{border-bottom:1px solid var(--line)}
+details.fg summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600;font-size:14px;cursor:pointer}
+details.fg summary::-webkit-details-marker{display:none}
+details.fg summary svg{transition:transform .2s}
+details.fg[open] summary svg{transform:rotate(180deg)}
+.fo{padding:0 16px 12px;display:grid;gap:2px}
+.fo label{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 0;cursor:pointer}
+.fo label small{margin-inline-start:auto;color:var(--mute);font-size:12px}
+.fo input[type=checkbox],.fo input[type=radio]{width:18px;height:18px;accent-color:var(--navy);margin:0}
+.toolbar{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 8px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar .lb{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;margin-inline-end:4px}
+.sortb{flex:none;padding:8px 8px;border-radius:8px;font-size:14px;color:var(--mute);white-space:nowrap}
+.sortb.on{color:var(--navy);font-weight:600;background:var(--soft)}
+.toolbar .sp{flex:1}
+.toolbar .ct{font-size:14px;color:var(--mute);white-space:nowrap}
+.applied{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.applied button{display:inline-flex;align-items:center;gap:8px;background:var(--soft2);color:var(--navy);border-radius:999px;padding:4px 8px 4px 12px;font-size:14px;font-weight:600}
+.applied .clr{background:none;color:var(--red)}
+.bchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 16px}
+.bchips button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 16px 8px 8px;font-weight:600;font-size:14px;white-space:nowrap;flex:none;background:#fff}
+.bchips button img{height:40px;mix-blend-mode:multiply}
+.bchips button.on{border-color:var(--navy);background:#f1f4fa}
+.mfilter{display:none}
+.emptyst{border:1.5px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center}
+.emptyst b{display:block;font-size:16px;margin-bottom:8px}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;padding-top:8px}
+.gal{position:sticky;top:140px}
+.gal .main{aspect-ratio:1;background:var(--soft);border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden}
+.gal .main img{width:84%;mix-blend-mode:multiply}
+.gal .acts{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:8px}
+.gal .acts button{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.gal .acts button.on{color:var(--red)}
+.gal .acts button.on svg{fill:var(--red)}
+.gal .note{font-size:12px;color:var(--mute);margin-top:8px;text-align:center}
+.gal .thumbs{display:flex;gap:8px;margin-top:8px;justify-content:center}
+.gal .thumbs span{width:64px;height:64px;border-radius:12px;background:var(--soft);display:grid;place-items:center;border:1.5px solid transparent}
+.gal .thumbs span.on{border-color:var(--navy)}
+.gal .thumbs img{width:80%;mix-blend-mode:multiply}
+.pinfo h1{margin:0;font-size:clamp(20px,1.9vw,24px);font-weight:600;line-height:1.6}
+.pinfo .en{direction:ltr;text-align:right;color:var(--mute);font-size:14px;margin-top:2px}
+.rate{display:flex;gap:16px;align-items:center;font-size:14px;color:var(--mute);margin:8px 0 4px;flex-wrap:wrap}
+.rate a{color:var(--navy3);font-weight:600}
+.spg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 8px}
+.spg div{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.spg small{font-size:12px;color:var(--mute)}
+.spg b{font-size:14px}
+.vg{margin-top:16px}
+.vg .vl{font-size:14px;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vg .vl b{font-weight:600}
+.vg .vl a{margin-inline-start:auto;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;font-size:14px;background:#fff;transition:border-color .12s}
+.opt:hover{border-color:#9aa6b8}
+.opt.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:600}
+.opt[disabled]{opacity:.45;cursor:not-allowed}
+.opt i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.opt small{font-size:12px;color:var(--mute);font-weight:500}
+.opt .ok{color:var(--grn)}
+.memopt{flex-direction:column;align-items:flex-start;gap:0;padding:8px 16px;line-height:1.5}
+.infobox{display:flex;gap:8px;background:#f2f7ff;border-radius:12px;padding:8px 16px;font-size:14px;margin-top:16px;align-items:flex-start}
+.infobox svg{color:var(--navy3);margin-top:4px}
+.buy{position:sticky;top:140px;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff;box-shadow:var(--shadow)}
+.buy .seller{display:flex;align-items:center;gap:8px;font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.buy .seller .mk2{width:32px;height:33px;flex:none}
+.buy .ln{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.6}
+.buy .ln svg{margin-top:2px;color:var(--navy)}
+.buy .ln b{display:block}
+.buy .ok2{color:var(--grn)}
+.pbig{display:flex;flex-direction:column;align-items:flex-end;padding-top:4px}
+.pbig .w{display:flex;gap:8px;align-items:center;font-size:14px}
+.pbig .w s{color:var(--mute)}
+.pbig .w em{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:0 8px;font-weight:600;font-size:12px}
+.pbig b{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.pbig b small{font-size:14px;font-weight:500;margin-inline-start:4px}
+.instl{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px dashed #b9c6dc;border-radius:12px;padding:8px 12px;font-size:14px}
+.instl b{font-weight:600}
+.instl .lnk{flex:none}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--navy);border-radius:12px;min-height:48px;padding:0 8px}
+.qty button{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:20px;font-weight:600}
+.qty button:hover{background:var(--soft)}
+.qty button[disabled]{opacity:.35;cursor:not-allowed;background:none}
+.qty b{font-size:16px}
+.incart{font-size:14px;color:var(--grn);font-weight:600;text-align:center}
+.callbox{background:var(--soft);border-radius:12px;padding:16px;display:grid;gap:8px}
+.callbox b{font-size:16px}
+.ptabs{position:sticky;top:120px;background:#fff;z-index:20;display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:36px;overflow-x:auto}
+.ptabs a{flex:none;padding:16px 16px;font-weight:600;font-size:16px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.ptabs a.on{color:var(--navy);border-color:var(--yel)}
+.psec{padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:40px}
+.psec h2{margin:0 0 16px;font-size:20px;font-weight:600}
+.psec p{max-width:75ch;margin:0 0 8px}
+.spt{width:100%;border-collapse:collapse;max-width:820px;font-size:14px}
+.spt td{padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.spt td:first-child{color:var(--mute);width:34%}
+.spt tr.gh td{background:var(--soft);font-weight:600;color:var(--navy);border-radius:8px}
+.rv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.rv .sum{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.rv .sum b{font-size:16px}
+.stars{display:flex;justify-content:center;gap:2px;color:#c9d0db;margin:8px 0}
+.stars svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.stars.pick{justify-content:flex-start;gap:0;margin:0}
+.stars.pick button{width:40px;height:40px;display:grid;place-items:center}
+.stars.pick button svg{width:26px;height:26px}
+.stars.pick button.on{color:#f5b301}
+.formx{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:16px}
+.formx textarea,.fld input,.fld select,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;background:#fff;outline:0}
+.formx textarea:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy)}
+.acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.acc a{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.acc a:hover{border-color:var(--navy)}
+.acc .ai{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.acc small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.stickyp{position:fixed;top:0;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:45;transform:translateY(-110%);transition:transform .2s}
+.stickyp.on{transform:none}
+.stickyp .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.stickyp img{width:48px;height:48px;background:var(--soft);border-radius:8px;mix-blend-mode:multiply}
+.stickyp .t{flex:1;line-height:1.5}
+.stickyp .t b{display:block;font-size:14px}
+.stickyp .t small{color:var(--mute)}
+.stickyp .p{font-weight:600;font-size:20px}
+.mbar{display:none}
+
+/* cart / checkout */
+.cartg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;padding-top:8px}
+.citem{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.citem .ci2{aspect-ratio:1;background:var(--soft);border-radius:12px;display:grid;place-items:center}
+.citem .ci2 img{width:84%;mix-blend-mode:multiply}
+.citem .nm2{font-weight:600;line-height:1.6}
+.citem .meta{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+.citem .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.citem .side b{font-size:16px;font-weight:600}
+.citem .qty{min-height:40px;min-width:120px}
+.citem .qty button{width:34px;height:34px}
+.sumbox{position:sticky;top:140px;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;box-shadow:var(--shadow)}
+.sumbox .r{display:flex;justify-content:space-between;font-size:14px}
+.sumbox .r.t{border-top:1px solid var(--line);padding-top:12px;font-weight:600;font-size:16px}
+.sumbox .hint{font-size:12px;color:var(--mute)}
+.helpl{display:flex;gap:8px;align-items:center;font-size:14px;background:var(--soft);border-radius:12px;padding:12px}
+.stepbar{display:flex;gap:8px;margin:16px 0 24px}
+.stepbar div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.stepbar div::before{content:"";height:5px;border-radius:4px;background:var(--line)}
+.stepbar div.dn,.stepbar div.on{color:var(--navy)}
+.stepbar div.dn::before{background:var(--navy)}
+.stepbar div.on::before{background:var(--yel)}
+.ckcard{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.ckcard h3{margin:0 0 4px;font-size:20px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ckcard h3 a{font-size:14px}
+.ckcard .done{font-size:14px;color:var(--mute)}
+.fld[hidden]{display:none!important}
+.fld{display:grid;gap:8px;margin-top:12px}
+.fld label{font-size:14px;font-weight:600}
+.fld .err{color:var(--red);font-size:12px;display:none}
+.fld.bad .err{display:block}
+.fld.bad input{border-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.radio{display:grid;gap:8px;margin-top:12px}
+.radio label{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer}
+.radio label:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.radio input{width:18px;height:18px;accent-color:var(--navy);margin:0}
+.radio .tx2{flex:1;line-height:1.55}
+.radio .tx2 b{display:block}
+.radio .tx2 small{color:var(--mute);font-size:12px}
+.radio .pr2{font-weight:600;font-size:14px;white-space:nowrap}
+.resend{justify-self:start;min-height:40px;font-size:14px}
+.resend[disabled]{color:var(--mute);font-weight:500;cursor:default;text-decoration:none}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:flex-end}
+.otp input{width:50px;height:56px;text-align:center;font-size:24px;font-weight:600;border:1.5px solid var(--line);border-radius:12px}
+.okpage{max-width:640px;margin:40px auto;text-align:center;border:1px solid var(--line);border-radius:20px;padding:36px 24px}
+.okpage .big{width:76px;height:76px;border-radius:50%;background:var(--grnbg);color:var(--grn);display:grid;place-items:center;margin:0 auto 16px}
+.okpage .big svg{width:40px;height:40px}
+.okpage h1{margin:0;font-size:24px;font-weight:600}
+.okpage .code2{display:inline-block;margin:12px 0;font-size:24px;font-weight:600;letter-spacing:.08em;background:var(--soft);border-radius:12px;padding:8px 16px;direction:ltr}
+
+/* pages */
+.phero{border-radius:20px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+.phero h1{margin:0;font-size:clamp(24px,3.2vw,40px);font-weight:600;line-height:1.25}
+.phero p{font-size:16px;margin:8px 0 0;max-width:48ch}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feat div{border:1px solid var(--line);border-radius:16px;padding:16px}
+.feat svg{color:var(--navy);width:30px;height:30px}
+.feat b{display:block;margin:8px 0 4px}
+.feat span{font-size:14px;color:var(--mute)}
+.tbl{border:1px solid var(--line);border-radius:16px;overflow:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tbl th{background:var(--soft);text-align:right;padding:12px 16px;font-size:14px}
+.tbl td{padding:12px 16px;border-top:1px solid var(--line)}
+.provs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.provs span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.provs span small{color:var(--mute);font-weight:500}
+
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(0,21,47,.45);z-index:80;display:none}
+.ov.on{display:block}
+.sheet{position:fixed;z-index:90;background:#fff;display:none;flex-direction:column}
+.sheet.on{display:flex}
+.modal{top:50%;left:50%;transform:translate(-50%,-50%);width:min(480px,94vw);border-radius:20px;max-height:90vh;overflow:auto}
+.bsheet{inset-inline:0;bottom:0;border-radius:20px 20px 0 0;max-height:86vh}
+.sheet .shh{display:flex;align-items:center;justify-content:space-between;padding:16px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.sheet .shb{padding:16px 16px;overflow:auto}
+.sheet .shf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px}
+.msearch{inset:0;border-radius:0}
+.msearch .sbox{max-width:none}
+.msearch .sdrop{position:static;display:block;border:0;box-shadow:none;padding:8px 0;max-height:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;z-index:100;display:flex;gap:8px;align-items:center;transition:transform .25s;box-shadow:0 14px 30px -10px rgba(0,21,47,.6);max-width:92vw}
+.toast:not(.on){opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0)}
+.toast a{color:var(--yel);font-weight:600}
+.bnav{display:none}
+.protonote{background:#fff8d6;border:1px solid #f2dc7e;color:#5a4500;font-size:12px;border-radius:12px;padding:8px 12px;margin-top:16px}
+
+/* responsive */
+@media (max-width:1100px){
+ .cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+ .cats::-webkit-scrollbar{display:none}
+ .cat{scroll-snap-align:start}
+ .pdp{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .pdp .buy{grid-column:1/-1;position:static}
+ .rail{grid-auto-columns:minmax(200px,calc((100% - 3*16px)/4))}
+ .deal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .deal .pz{grid-column:1/-1;text-align:right;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+ .deal .pz b{margin:0}
+ .deal .cd{justify-content:flex-start;margin:0}
+ .acc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ .herogrid{grid-template-columns:minmax(0,1fr)}
+ .minis{grid-template-columns:1fr 1fr;grid-template-rows:none}
+ .nrow,.strip .hide,.hbtn .lbl{display:none}
+ .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trust div:nth-child(3){border-inline-start:0}
+ .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+ .plp{grid-template-columns:minmax(0,1fr)}
+ .fpanel{display:none}
+ .ptabs{top:72px}
+ .psec{scroll-margin-top:-8px}
+ .mfilter{display:flex;gap:8px;margin-bottom:8px}
+ .mfilter button{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;min-height:44px;font-weight:600}
+ .toolbar .lb,.toolbar .ct{display:none}
+ .toolbar{flex-wrap:nowrap;overflow-x:auto}
+ .pair,.reg2,.aqsat,.hamb,.shop,.phero{grid-template-columns:minmax(0,1fr)}
+ .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .budget{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cartg{grid-template-columns:minmax(0,1fr)}
+ .sumbox{position:static}
+ .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .cols{grid-template-columns:1fr 1fr}
+ footer .tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rv{grid-template-columns:minmax(0,1fr)}
+ .hamb .psheet{transform:none}
+}
+@media (max-width:900px){
+ body{padding-bottom:72px}
+ body.nobn{padding-bottom:84px}
+ .pdp .buy .addwrap{display:none}
+ .mbar{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));gap:12px;align-items:center;z-index:70;box-shadow:0 -8px 24px -12px rgba(0,21,47,.25)}
+ .mbar .btn{flex:1.1}
+ .mbar .pp{flex:1;display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+ .mbar .pp s{font-size:12px;color:var(--mute)}
+ .mbar .pp b{font-size:20px;font-weight:600}
+ .mbar .pp small{font-size:12px;color:var(--grn);font-weight:600}
+ body.nobn .bnav{display:none!important}
+ .stickyp{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding-bottom:env(safe-area-inset-bottom)}
+ .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px 0 8px;color:var(--mute);position:relative;font-weight:500}
+ .bnav .on{color:var(--navy);font-weight:600}
+ .bnav .on::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 4px 4px;background:var(--yel)}
+ .bnav .cnt{top:2px;right:calc(50% - 22px)}
+ .toast{bottom:84px}
+}
+@media (max-width:700px){
+ .hrow{flex-wrap:wrap;gap:8px;min-height:0;padding-block:8px}
+ .hrow .sbox{order:3;flex-basis:100%;max-width:none}
+ .hrow .acct{display:none}
+ .logo .mk{width:34px;height:36px}
+ .logo .wm{font-size:16px}
+ .logo .tag{display:none}
+ .strip .wrap{justify-content:center;min-height:32px;font-size:12px}
+ .strip .sp,.strip .tel{display:none}
+ .slide{grid-template-columns:minmax(0,1fr);padding:24px 20px 44px;min-height:0}
+ .slide .art{order:-1;height:auto;margin-bottom:8px}
+ .slide .art img{height:210px}
+ .s2 .fan{height:220px}
+ .slide p{max-width:none}
+ .minis{grid-template-columns:minmax(0,1fr)}
+ .mini{min-height:140px}
+ .cats{grid-auto-columns:96px;gap:8px}
+ .cat{padding:12px 4px;font-size:12px;border-radius:12px;gap:8px}
+ .cat .ci{height:48px}
+ .cat .ci svg{width:48px;height:48px}
+ .trust div{padding:12px;gap:8px}
+ .trust .ic{width:36px;height:36px}
+ .trust b{font-size:14px}
+ .trust span{font-size:12px}
+ .rail{grid-auto-columns:46%}
+ .sh .arr{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pc{padding:8px}
+ .prc b{font-size:16px}
+ .deal{grid-template-columns:minmax(0,1fr);text-align:center}
+ .deal .ph img{height:220px}
+ .deal .cd{justify-content:center}
+ .deal .pz{justify-content:center}
+ .bnr{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);padding:20px;min-height:180px}
+ .bnr .im2 img{height:160px}
+ .pdp{grid-template-columns:minmax(0,1fr);gap:16px}
+ .gal{position:static}
+ .spg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ptabs{top:120px}
+ .psec{scroll-margin-top:40px}
+ .acc{grid-template-columns:minmax(0,1fr)}
+ .citem{grid-template-columns:84px minmax(0,1fr)}
+ .citem .side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .two{grid-template-columns:minmax(0,1fr)}
+ footer .cols{grid-template-columns:minmax(0,1fr)}
+ .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .brand{height:70px;font-size:16px}
+ .feat{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo-mark" viewBox="0 0 58 60"><path fill="#4f6f9c" d="M4.5 0H18C20 3 21.6 6.5 21.6 10.6H4.5Z"/><path fill="#163a6b" d="M20 0H34C43 0 50 7 50.6 17C51 24 50 28 48.4 31.5C47.5 24 44.5 16.5 38 13C33 11 27.5 11 25.2 9C23 7 21.5 3.5 20 0Z"/><path fill="#00152f" fill-rule="evenodd" d="M4.5 14H35C39.5 14.5 43 19 43.8 32C42 28 39 24.5 35 23.5H15V50.5H30C38 50.5 46 44 50.2 33C51.5 29 51.5 20 51.8 12.5C55 17 57.5 25 57.3 32C57 47 47 59 33 59.3H4.5Z"/><circle cx="25.8" cy="54.5" r="2.7" fill="#fff"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 7.9 7 9.5 4-1.6 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+ <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9 5.5 4h13L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 2 3s2-1.3 2-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.3-2.3 1.4a11 11 0 0 0 6.3 6.3l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.7 20 4 13.3 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 20 5.7 16A8 8 0 1 1 8.3 18.6z"/><path d="M9.2 8.6c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.2.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.4-.3.7-.2l1.6.7c.3.1.4.3.4.5v.5c0 .4-.1.7-.5.9-1.6.9-5.8-1.4-7.2-4.7-.6-1.3-.6-2.3-.3-2.8z"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+ <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 11h5M14 16h3"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-9.2C2.4 7.6 4.6 4.5 7.8 4.5c1.8 0 3.2 1 4.2 2.4 1-1.4 2.4-2.4 4.2-2.4 3.2 0 5.4 3.1 4.4 6.3C19 15.6 12 20 12 20z"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12V4.5h7.5l9.5 9.5-7.5 7.5z"/><circle cx="8" cy="9" r="1.4"/></symbol>
+ <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M17 7h0"/></symbol>
+ <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5 3.5 11l5.5 2 2 6 3-4 4.5 3.5z"/><path d="m9 13 8-6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6 0 4.6 1.4 5.5 4.4"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+</svg>
+
+<div class="strip"><div class="wrap">
+ <span><svg class="i s"><use href="#i-bolt"/></svg> <b>ارسال همان روز در شیراز</b> برای سفارش‌های ثبت‌شده تا ساعت ۱۶</span>
+ <span class="sp"></span>
+ <a class="hide" href="#hamkar">پنل همکاران</a>
+ <a class="hide" href="#shiraz">فروشگاه شیراز</a>
+ <a class="tel" href="tel:+987136329235"><svg class="i s"><use href="#i-phone"/></svg><span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span></a>
+</div></div>
+
+<header class="hdr" id="hdr">
+ <div class="wrap hrow">
+  <a class="logo" href="#home" aria-label="دنا همراه، صفحه اصلی"><svg class="mk" viewBox="0 0 58 60" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm"><span>دنــا</span><span>همراه</span><svg class="en" viewBox="0 0 100 11" aria-hidden="true"><text x="0" y="9.6" textLength="100" lengthAdjust="spacing">DENA HAMRAH</text></svg></span><span class="tag">واردکننده رسمی موبایل در شیراز</span></a>
+  <div class="sbox" id="sbox">
+   <label class="in"><svg class="i"><use href="#i-search"/></svg><span class="sr">جستجو</span><input id="q" type="search" autocomplete="off" placeholder="جستجوی گوشی، برند یا مدل"></label>
+   <div class="sdrop" id="sdrop"></div>
+  </div>
+  <div class="hact">
+   <a class="hbtn out acct" href="#account"><svg class="i"><use href="#i-user"/></svg><span class="lbl">ورود | ثبت‌نام</span></a>
+   <a class="hbtn" href="#wish" aria-label="علاقه‌مندی‌ها"><svg class="i"><use href="#i-heart"/></svg><span class="cnt" data-wcnt></span></a>
+   <a class="hbtn" href="#cart" aria-label="سبد خرید"><svg class="i"><use href="#i-cart"/></svg><span class="cnt" data-cnt></span></a>
+  </div>
+ </div>
+ <nav class="wrap nrow" aria-label="منوی اصلی">
+  <div class="mm" id="mm">
+   <button type="button" data-act="mm" aria-haspopup="true" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg>دسته‌بندی کالاها</button>
+   <div class="mpanel">
+    <div class="mcats">
+     <a class="on" href="#phones">گوشی موبایل</a><a href="#c-watch">ساعت هوشمند</a><a href="#c-buds">هدفون و ایرباد</a><a href="#c-tablet">تبلت</a><a href="#c-speaker">اسپیکر</a><a href="#c-console">کنسول بازی</a><a href="#c-acc">لوازم جانبی</a>
+    </div>
+    <div class="mbody">
+     <div><h5>برندها</h5><a href="#phones" data-brand="apple">گوشی اپل (آیفون)</a><a href="#phones" data-brand="samsung">گوشی سامسونگ</a><a href="#phones" data-brand="xiaomi">گوشی شیائومی و پوکو</a><a href="#phones" data-brand="motorola">گوشی موتورولا</a><a href="#phones" data-brand="nokia">گوشی نوکیا</a></div>
+     <div><h5>بر اساس قیمت</h5><a href="#phones" data-price="0">تا ۵۰ میلیون تومان</a><a href="#phones" data-price="1">۵۰ تا ۱۰۰ میلیون</a><a href="#phones" data-price="2">۱۰۰ تا ۲۰۰ میلیون</a><a href="#phones" data-price="3">بالای ۲۰۰ میلیون</a></div>
+     <div><h5>بر اساس حافظه</h5><a href="#phones" data-st="128">۱۲۸ گیگابایت</a><a href="#phones" data-st="256">۲۵۶ گیگابایت</a></div>
+     <div><h5>خدمات</h5><a class="bnpl" href="#aqsat">خرید اقساطی</a><a href="#shiraz">تحویل حضوری در شیراز</a><a href="#home" data-go="regsec">استعلام رجیستری (همتا)</a></div>
+    </div>
+    <a class="mpromo" href="#p-s26ultra"><div><b>گلکسی S26 اولترا</b><br><span>۲۵۶ گیگ، رم ۱۲، رجیستر شده</span></div><img src="img/cut/s26ultra.webp" alt=""><span>مشاهده ←</span></a>
+   </div>
+  </div>
+  <span class="div"></span>
+  <a href="#phones">گوشی موبایل</a>
+  <a href="#phones" data-brand="apple">آیفون</a>
+  <a href="#phones" data-brand="samsung">سامسونگ</a>
+  <a href="#phones" data-brand="xiaomi">شیائومی</a>
+  <a href="#c-watch">ساعت هوشمند</a>
+  <a href="#c-buds">هدفون</a>
+  <span class="div"></span>
+  <a class="hl bnpl" href="#aqsat"><svg class="i s"><use href="#i-split"/></svg>خرید اقساطی</a>
+  <a href="#hamkar"><svg class="i s"><use href="#i-users"/></svg>همکاران (عمده)</a>
+  <a href="#shiraz"><svg class="i s"><use href="#i-store"/></svg>تحویل حضوری</a>
+ </nav>
+</header>
+
+<div class="stickyp" id="stickyp"></div>
+<main id="app"></main>
+
+<footer>
+ <div class="wrap tr">
+  <div><svg class="i"><use href="#i-return"/></svg><span><b>۷ روز ضمانت بازگشت</b>در صورت ایراد فنی</span></div>
+  <div><svg class="i"><use href="#i-shield"/></svg><span><b>تضمین رجیستری</b>واردکننده رسمی</span></div>
+  <div><svg class="i"><use href="#i-bolt"/></svg><span><b>ارسال همان روز</b>در شیراز</span></div>
+  <div><svg class="i"><use href="#i-phone"/></svg><span><b>پشتیبانی واقعی</b>تلفن و واتساپ</span></div>
+ </div>
+ <div class="wrap cols">
+  <div>
+   <a class="logo flogo" href="#home" aria-label="دنا همراه، صفحه اصلی"><svg class="mk" viewBox="0 0 58 60" aria-hidden="true"><use href="#logo-mark"/></svg><span class="wm"><span>دنــا</span><span>همراه</span><svg class="en" viewBox="0 0 100 11" aria-hidden="true"><text x="0" y="9.6" textLength="100" lengthAdjust="spacing">DENA HAMRAH</text></svg></span></a>
+   <p style="margin:12px 0 0;max-width:38ch">فروشگاه اینترنتی دنا همراه، زیرمجموعه بازرگانی سانا سپهر ایرانیان. همه گوشی‌ها رجیستر شده و با ۱۸ ماه گارانتی شرکتی عرضه می‌شوند.</p>
+   <div class="seals"><span>نماد اعتماد<br>الکترونیکی</span><span class="p">جای نشان<br>ساماندهی</span></div>
+  </div>
+  <div><h4>راهنمای خرید</h4><a href="#home" data-go="regsec">راهنمای رجیستری و همتا</a><a class="bnpl" href="#aqsat">خرید اقساطی</a><a href="#account">رهگیری سفارش</a><a href="#shiraz">تحویل حضوری</a><a href="#home" data-soon>شرایط بازگشت کالا</a></div>
+  <div><h4>دنا همراه</h4><a href="#shiraz">فروشگاه شیراز</a><a href="#hamkar">پنل همکاران</a><a href="#home" data-soon>درباره ما</a><a href="#home" data-soon>وبلاگ و بررسی گوشی</a></div>
+  <div><h4>تماس با ما</h4>
+   <a href="tel:+987136329235"><span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span> (تلفن فروشگاه)</a>
+   <a href="tel:+989965399377"><span class="ltr">۰۹۹۶-۵۳۹-۹۳۷۷</span> (موبایل و واتساپ)</a>
+   <p style="margin:8px 0 0;font-size:14px">شیراز، خیابان فرهنگ‌شهر (بلوار شهید رجایی)، جنب کوچه ۳۶، ساختمان طبیعت، بلوک A، طبقه اول، واحد ۱۴</p>
+   <div class="soc"><a href="https://wa.me/989965399377" aria-label="واتساپ"><svg class="i"><use href="#i-wa"/></svg></a><a href="#home" data-soon aria-label="اینستاگرام"><svg class="i"><use href="#i-insta"/></svg></a><a href="#home" data-soon aria-label="تلگرام"><svg class="i"><use href="#i-tg"/></svg></a><a href="#home" data-soon aria-label="آپارات"><svg class="i"><use href="#i-play"/></svg></a></div>
+  </div>
+ </div>
+ <div class="wrap bot"><span>© ۱۴۰۵ دنا همراه، بازرگانی سانا سپهر ایرانیان</span><span>نمونه اولیه طراحی: نام و قیمت‌ها از سایت فعلی (۲۳ آذر ۱۴۰۵)؛ اقساط، زمان ارسال، هزینه پست و شرایط بازگشت نمونه هستند. <button type="button" class="protobn" data-act="bnpl" id="bnplbtn">خرید اقساطی: خاموش</button></span></div>
+</footer>
+
+<nav class="bnav" id="bnav" aria-label="ناوبری پایین">
+ <a href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>خانه</a>
+ <a href="#phones" data-nav="phones"><svg class="i"><use href="#i-grid"/></svg>دسته‌بندی</a>
+ <button type="button" data-act="msearch"><svg class="i"><use href="#i-search"/></svg>جستجو</button>
+ <a href="#cart" data-nav="cart"><svg class="i"><use href="#i-cart"/></svg>سبد خرید<span class="cnt" data-cnt></span></a>
+ <a href="#account" data-nav="account"><svg class="i"><use href="#i-user"/></svg>حساب من</a>
+</nav>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const B={apple:"اپل",samsung:"سامسونگ",xiaomi:"شیائومی",motorola:"موتورولا",nokia:"نوکیا"};
+const BF={...B,poco:"پوکو"},hasB=(p,k)=>p.b===k||p.sub===k;/* filterable brands, incl. sub-brands */
+const G18="۱۸ ماه گارانتی شرکتی";
+const P=[
+{id:"iphone17pm",n:1244,b:"apple",fa:"گوشی موبایل اپل iPhone 17 Pro Max ZAA",sh:"اپل iPhone 17 Pro Max",en:"Apple iPhone 17 Pro Max ZAA",net:"5G",reg:"نات‌اکتیو، رجیستر شده",region:"ZAA",g:G18,sim:null,
+ col:[["نارنجی","#e8742c"],["آبی تیره","#2c3b57"],["نقره‌ای","#d8d9db"]],pc:0,
+ v:[{c:0,st:256,ram:12,p:581000000,w:606000000},{c:1,st:256,ram:12,p:581000000},{c:2,st:256,ram:12,p:630000000}]},
+{id:"s26ultra",n:1313,b:"samsung",fa:"گوشی موبایل سامسونگ Galaxy S26 Ultra دو سیم‌کارت",sh:"سامسونگ Galaxy S26 Ultra",en:"Samsung Galaxy S26 Ultra Dual SIM",net:"5G",reg:"رجیستر شده",region:"ویتنام",g:G18,sim:"دو سیم‌کارت",
+ col:[["مشکی","#2b2d31"]],v:[{c:0,st:256,ram:12,p:442000000}]},
+{id:"a57",n:1373,b:"samsung",fa:"گوشی موبایل سامسونگ Galaxy A57 5G دو سیم‌کارت",sh:"سامسونگ Galaxy A57 5G",en:"Samsung Galaxy A57 5G Dual SIM",net:"5G",reg:"رجیستر شده",region:"ویتنام",g:G18,sim:"دو سیم‌کارت",
+ col:[["آبی روشن","#c9d8ea"]],v:[{c:0,st:256,ram:8,p:165000000}]},
+{id:"a17",n:1237,b:"samsung",fa:"گوشی موبایل سامسونگ Galaxy A17 4G دو سیم‌کارت",sh:"سامسونگ Galaxy A17 4G",en:"Samsung Galaxy A17 4G Dual SIM",net:"4G",reg:"رجیستر شده",region:"ویتنام",g:"۱۸ ماه گارانتی",sim:"دو سیم‌کارت",
+ col:[["آبی روشن","#b8d3e6"]],v:[{c:0,st:256,ram:8,p:95580000}]},
+{id:"a07",n:1219,b:"samsung",fa:"گوشی موبایل سامسونگ Galaxy A07 دو سیم‌کارت",sh:"سامسونگ Galaxy A07",en:"Samsung Galaxy A07 Dual SIM",net:"4G",reg:"رجیستر شده",region:"چین",g:G18,sim:"دو سیم‌کارت",
+ col:[["سبز","#1f5c50"]],v:[{c:0,st:128,ram:6,p:60950000}]},
+{id:"a08",n:1444,b:"samsung",fa:"گوشی موبایل سامسونگ Galaxy A08 4G دو سیم‌کارت",sh:"سامسونگ Galaxy A08 4G",en:"Samsung Galaxy A08 4G Dual SIM",net:"4G",reg:"رجیستر شده",region:"چین",g:G18,sim:"دو سیم‌کارت",
+ col:[["سفید","#eceff2"]],v:[{c:0,st:64,ram:4,p:47700000},{c:0,st:128,ram:4,p:59580000}]},
+{id:"note17promax",n:1439,b:"xiaomi",fa:"گوشی موبایل شیائومی Redmi Note 17 Pro Max 5G دو سیم‌کارت",sh:"شیائومی Redmi Note 17 Pro Max",en:"Xiaomi Redmi Note 17 Pro Max 5G Dual SIM",net:"5G",reg:"رجیستر شده",region:"گلوبال",g:G18,sim:"دو سیم‌کارت",
+ col:[["سبز","#b9d3b0"]],v:[{c:0,st:256,ram:8,p:152500000},{c:0,st:256,ram:12,p:168000000}]},
+{id:"note17pro",n:1437,b:"xiaomi",fa:"گوشی موبایل شیائومی Redmi Note 17 Pro 5G دو سیم‌کارت",sh:"شیائومی Redmi Note 17 Pro 5G",en:"Xiaomi Redmi Note 17 Pro 5G Dual SIM",net:"5G",reg:"رجیستر شده",region:"گلوبال",g:G18,sim:"دو سیم‌کارت",
+ col:[["سفید","#f0f0f0"]],v:[{c:0,st:256,ram:12,p:139900000}]},
+{id:"note17",n:1442,b:"xiaomi",fa:"گوشی موبایل شیائومی Redmi Note 17 4G دو سیم‌کارت",sh:"شیائومی Redmi Note 17 4G",en:"Xiaomi Redmi Note 17 4G Dual SIM",net:"4G",reg:"رجیستر شده",region:"گلوبال",g:G18,sim:"دو سیم‌کارت",
+ col:[["بنفش","#c9c3f2"]],v:[{c:0,st:128,ram:6,p:73400000},{c:0,st:256,ram:8,p:88800000}]},
+{id:"redmi17",n:1435,b:"xiaomi",fa:"گوشی موبایل شیائومی Redmi 17 4G دو سیم‌کارت",sh:"شیائومی Redmi 17 4G",en:"Xiaomi Redmi 17 4G Dual SIM",net:"4G",reg:"رجیستر شده",region:"گلوبال",g:G18,sim:"دو سیم‌کارت",
+ col:[["سبز تیره","#2f3b33"]],v:[{c:0,st:128,ram:6,p:60100000},{c:0,st:256,ram:6,p:70500000}]},
+{id:"redmia7pro",n:1420,b:"xiaomi",fa:"گوشی موبایل شیائومی Redmi A7 Pro 4G دو سیم‌کارت",sh:"شیائومی Redmi A7 Pro 4G",en:"Xiaomi Redmi A7 Pro 4G Dual SIM",net:"4G",reg:"رجیستر شده",region:"گلوبال",g:"۱۸ ماه گارانتی",sim:"دو سیم‌کارت",box:"نسخه به همراه شارژر",
+ col:[["نارنجی","#e9a36a"]],v:[{c:0,st:128,ram:4,p:42500000}]},
+{id:"pococ85",n:1230,b:"xiaomi",sub:"poco",fa:"گوشی موبایل شیائومی Poco C85 دو سیم‌کارت",sh:"شیائومی Poco C85",en:"Xiaomi Poco C85 Dual SIM",net:null,reg:"رجیستر شده",region:"گلوبال",g:"۱۸ ماه گارانتی",sim:"دو سیم‌کارت",
+ col:[["آبی‌سبز","#8fc3c4"]],v:[{c:0,st:256,ram:8,p:61500000}]},
+{id:"edge60",n:1242,b:"motorola",fa:"گوشی موبایل موتورولا Edge 60 Fusion 5G دو سیم‌کارت",sh:"موتورولا Edge 60 Fusion 5G",en:"Motorola Edge 60 Fusion 5G Dual SIM",net:"5G",reg:"رجیستر شده",region:null,g:G18,sim:"دو سیم‌کارت",box:"پک بزرگ به همراه شارژر",
+ col:[["سبزآبی","#5fa89c"]],v:[{c:0,st:256,ram:12,p:124000000}]},
+{id:"motog35",n:1203,b:"motorola",fa:"گوشی موبایل موتورولا Moto G35 5G دو سیم‌کارت",sh:"موتورولا Moto G35 5G",en:"Motorola Moto G35 5G Dual SIM",net:"5G",reg:"رجیستر شده",region:null,g:G18,sim:"دو سیم‌کارت",box:"پک بزرگ به همراه شارژر",
+ col:[["قرمز","#e0533f"]],v:[{c:0,st:256,ram:8,p:null}]},
+{id:"nokia105",n:1384,b:"nokia",fa:"گوشی موبایل نوکیا 105c DS دو سیم‌کارت",sh:"نوکیا 105c DS",en:"Nokia 105 Dual SIM",net:"2G",reg:"مونتاژ ایران",region:"مونتاژ ایران تحت لیسانس نوکیا",g:null,sim:"دو سیم‌کارت",feature:1,
+ col:[["مشکی","#2a2a2a"]],v:[{c:0,st:null,ram:null,p:3800000}]}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const TEL="+987136329235",WA="989965399377";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>Number(n).toLocaleString("fa-IR");
+const fd=s=>String(s).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const mil=n=>{const m=Math.round(n/1e5)/10;return m.toLocaleString("fa-IR",{maximumFractionDigits:1})+" میلیون"};
+const ico=(n,c="i")=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const minP=p=>{const a=p.v.map(v=>v.p).filter(x=>x);return a.length?Math.min(...a):null};
+const multi=p=>new Set(p.v.map(v=>v.p)).size>1;
+const pct=v=>v.w?Math.round((1-v.p/v.w)*100):0;
+const memL=v=>v.st?`${fd(v.st)} گیگابایت، رم ${fd(v.ram)}`:"";
+let BNPL=false;try{const q=new URLSearchParams(location.search).get("bnpl");BNPL=q!=null?q==="1":localStorage.getItem("dh-bnpl")==="1"}catch(e){}
+const syncBnpl=()=>{document.documentElement.classList.toggle("bnpl-on",BNPL);const b=document.getElementById("bnplbtn");if(b)b.textContent="ماژول خرید اقساطی: "+(BNPL?"روشن (خاموش کنید)":"خاموش (روشن کنید)")};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+
+/* dates */
+const jf=(d,o)=>new Intl.DateTimeFormat("fa-IR-u-ca-persian",o).format(d);
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const day=d=>jf(d,{weekday:"long",day:"numeric",month:"long"});
+const sameDay=()=>new Date().getHours()<16;
+const shirazWhen=()=>sameDay()?["امروز",day(new Date())]:["فردا",day(addD(1))];
+
+/* store */
+const MAXQ=5;
+const load=k=>{try{const a=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
+/* drop saved lines whose product, variant or price no longer exists */
+let cart=load("dh-cart").filter(x=>x&&byId[x.id]?.v[x.k]?.p&&x.q>=1).map(x=>({id:x.id,k:+x.k,q:Math.min(MAXQ,Math.floor(x.q))})),wish=new Set(load("dh-wish").filter(id=>byId[id]));
+const save=()=>{try{localStorage.setItem("dh-cart",JSON.stringify(cart));localStorage.setItem("dh-wish",JSON.stringify([...wish]))}catch(e){}};
+const cartN=()=>cart.reduce((s,x)=>s+x.q,0);
+const syncCnt=()=>{$$("[data-wcnt]").forEach(e=>e.textContent=wish.size?fa(wish.size):"");$$("[data-cnt]").forEach(e=>e.textContent=cartN()?fa(cartN()):"")};
+const inCart=(id,k)=>cart.find(x=>x.id===id&&x.k===k);
+const addCart=(id,k)=>{const it=inCart(id,k);if(it&&it.q>=MAXQ)return false;if(it)it.q++;else cart.push({id,k,q:1});save();syncCnt();return true};
+const setQ=(id,k,q)=>{const it=inCart(id,k);if(!it)return;it.q=Math.min(MAXQ,q);if(q<=0)cart=cart.filter(x=>x!==it);save();syncCnt()};
+
+/* ui helpers */
+let tt;const toast=(h)=>{const t=$("#toast");t.innerHTML=h;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
+const openSheet=(cls,h)=>{const s=$("#sheet");s.className="sheet on "+cls;s.innerHTML=h;$("#ov").classList.add("on");document.body.style.overflow="hidden";const f=s.querySelector("input,button");f&&f.focus()};
+const closeSheet=()=>{$("#sheet").className="sheet";$("#sheet").innerHTML="";$("#ov").classList.remove("on");document.body.style.overflow=""};
+
+/* card */
+const card=(p,vs)=>{
+ if(!Array.isArray(vs))vs=p.v;
+ const m=minP({v:vs}),v0=vs.find(v=>v.p===m)||vs[0],d=pct(v0);
+ const chips=[v0.st?fd(v0.st)+" گیگ":"",v0.ram?"رم "+fd(v0.ram):"",p.net&&!p.feature?p.net:"",new Set(vs.map(v=>v.st+"-"+v.ram)).size>1?fa(new Set(vs.map(v=>v.st+"-"+v.ram)).size)+" مدل حافظه":""].filter(Boolean).map(c=>`<span class="chip">${c}</span>`).join("");
+ const price=m?`<div class="prc"><div class="w">${d?`<s>${fa(v0.w)}</s><em>٪${fa(d)}</em>`:""}</div><b>${fa(m)}<small>تومان</small></b><span class="fr">${multi({v:vs})?"شروع قیمت":""}</span></div>${BNPL?`<div class="mon2">${m>=20e6?`یا ماهانه از ${mil(m/24)}، ۲۴ قسط`:""}</div>`:""}`
+ :`<div class="callp"><a class="t1" href="tel:${TEL}" data-stop>${ico("phone","i s")}تماس</a><a class="t2" href="${waLink("سلام، قیمت روز "+p.en+" را می‌خواستم")}" data-stop>${ico("wa","i s")}واتساپ</a></div>`;
+ return `<div class="pc"><a class="cover" href="#p-${p.id}" data-var="${p.v.indexOf(v0)}" aria-label="${p.sh}"></a><div class="im"><div class="bdg">${d?`<span class="d">٪${fa(d)} تخفیف</span>`:""}${m?"":`<span class="c">قیمت روز با تماس</span>`}</div><img src="img/p/${p.id}.webp" alt="${p.sh}" loading="lazy" width="720" height="720"></div>
+ <div class="nm">${p.sh}</div><div class="chips">${chips}</div>
+ <div class="row"><span class="reg">${ico("check","i s")} ${p.reg.split("، ").pop()}</span><span class="cdots">${p.col.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join("")}</span></div>${price}</div>`};
+
+/* category icons */
+const CI={
+phone:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="21" y="7" width="22" height="50" rx="5"/><path d="M29 12.5h6M29 51.5h6"/></svg>`,
+watch:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="19" y="18" width="26" height="28" rx="8"/><path d="M24 18l1.5-9h13l1.5 9M24 46l1.5 9h13l1.5-9M32 26v6l4 3M45 29v6"/></svg>`,
+buds:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><path d="M17 28.3A7 7 0 1 1 23 28.3V48a3 3 0 0 1-6 0Z"/><path d="M41 28.3A7 7 0 1 1 47 28.3V48a3 3 0 0 1-6 0Z"/></svg>`,
+tablet:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="13" y="8" width="38" height="48" rx="5"/><path d="M28 50.5h8"/></svg>`,
+speaker:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="18" y="7" width="28" height="50" rx="8"/><circle cx="32" cy="38" r="9"/><circle cx="32" cy="38" r="2"/><circle cx="32" cy="18.5" r="3"/></svg>`,
+console:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><path d="M21 21h22c6 0 10 4 11 10l2.2 11c1 6-5.5 9-9.4 4.8L42 41H22l-4.8 5.8C13.3 51 6.8 48 7.8 42L10 31c1-6 5-10 11-10z"/><path d="M20 28v8M16 32h8"/><circle cx="42" cy="29.5" r="1.6"/><circle cx="46.5" cy="34" r="1.6"/></svg>`,
+acc:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="9" y="26" width="20" height="22" rx="4"/><path d="M15 26v-6M23 26v-6M19 48v3c0 4 3 6 7 6h8c5 0 9-3 9-8V24"/><rect x="39" y="10" width="8" height="14" rx="2"/></svg>`};
+const CATS=[["گوشی موبایل","phone",""],["ساعت هوشمند","watch",1],["هدفون و ایرباد","buds",1],["تبلت","tablet",1],["اسپیکر","speaker",1],["کنسول بازی","console",1],["لوازم جانبی","acc",1]];
+
+const rail=(id,title,sub,list,more)=>`<section class="s"><div class="wrap"><div class="sh"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div><span class="sp"></span>${more?`<a class="lnk" href="#phones" ${more}>همه ${ico("chev","i s")}</a>`:""}<div class="arr"><button type="button" class="arrb" data-act="rail" data-d="1" data-r="${id}" aria-label="قبلی">${ico("chevr","i s")}</button><button type="button" class="arrb" data-act="rail" data-d="-1" data-r="${id}" aria-label="بعدی">${ico("chev","i s")}</button></div></div><div class="rail" id="${id}">${list.map(p=>card(p)).join("")}</div></div></section>`;
+
+/* HOME */
+const home=()=>{
+ const ip=byId.iphone17pm.v[0],[w1,w2]=shirazWhen();
+ return `<h1 class="sr">دنا همراه، فروشگاه اینترنتی موبایل در شیراز</h1><div class="wrap herogrid">
+ <div class="slider" id="slider">
+  <div class="track" id="track">
+   <div class="slide s1" id="sl0"><div class="tx"><span class="eyb">${ico("shield","i s")} رجیستر شده، ۱۸ ماه گارانتی شرکتی</span><h2>گلکسی S26 اولترا</h2><p>۲۵۶ گیگابایت، رم ۱۲ گیگابایت، دو سیم‌کارت، نسخه ویتنام. از واردکننده رسمی در شیراز.</p><div class="pr"><b>${mil(442e6)} تومان</b>${BNPL?`<span style="opacity:.75">یا ماهانه از ${mil(442e6/24)}</span>`:""}</div><div class="cta"><a class="btn y" href="#p-s26ultra">مشاهده و خرید</a>${BNPL?`<a class="btn" style="color:#fff;border:1.5px solid rgba(255,255,255,.35)" href="#aqsat">خرید اقساطی</a>`:""}</div></div><div class="art"><img src="img/cut/s26ultra.webp" alt="گلکسی S26 اولترا"></div></div>
+   <div class="slide s2" id="sl1"><div class="tx"><span class="eyb">${ico("bolt","i s")} فقط در شیراز</span><h2>امروز سفارش بده، امروز تحویل بگیر</h2><p>سفارش‌های ثبت‌شده تا ساعت ۱۶ همان روز به دستتان می‌رسد. می‌توانید حضوری هم از فروشگاه تحویل بگیرید.</p><div class="cta"><a class="btn n" href="#phones">خرید گوشی</a><a class="btn w" href="#shiraz">تحویل حضوری</a></div></div><div class="art"><div class="fan"><img src="img/cut/a57.webp" alt=""><img src="img/cut/note17pro.webp" alt=""><img src="img/cut/motog35.webp" alt=""></div><span class="clockb"><span><b>۱۶:۰۰</b><br><small>مهلت سفارش امروز</small></span></span></div></div>
+   ${BNPL?`<div class="slide s3" id="sl2"><div class="tx"><span class="eyb">${ico("split","i s")} خرید اقساطی</span><h2>ردمی نوت ۱۷ پرو مکس، قسطی</h2><p>۲۵۶ گیگابایت، 5G، نسخه گلوبال. قیمت را بین ۶ تا ۲۴ ماه تقسیم کنید.</p><span class="mon">ماهانه از <b>${mil(152.5e6/24)}</b> تومان*</span><div class="cta"><a class="btn n" href="#aqsat">محاسبه اقساط</a><a class="btn o" href="#p-note17promax">مشاهده گوشی</a></div></div><div class="art"><img src="img/cut/note17promax.webp" alt="ردمی نوت ۱۷ پرو مکس"></div></div>`:""}
+  </div>
+  <div class="dots" id="dots">${(BNPL?[0,1,2]:[0,1]).map(i=>`<button type="button" data-act="slide" data-i="${i}" aria-label="اسلاید ${fa(i+1)}" class="${i?"":"on"}"></button>`).join("")}</div>
+ </div>
+ <div class="minis">
+  <a class="mini m1" href="#p-edge60"><h3>موتورولا Edge 60 Fusion</h3><p>۲۵۶ گیگ، رم ۱۲، پک بزرگ با شارژر، ${mil(124e6)}</p><span class="lnk">خرید ${ico("chev","i s")}</span><img src="img/cut/edge60.webp" alt=""></a>
+  <a class="mini m2" href="#p-nokia105"><h3>نوکیا 105c</h3><p>گوشی ساده و بادوام، فقط ${mil(3.8e6)} تومان</p><span class="lnk">خرید ${ico("chev","i s")}</span><img src="img/cut/nokia105.webp" alt=""></a>
+ </div>
+</div>
+
+<section class="s" style="padding-bottom:0"><div class="wrap"><div class="trust">
+ <div><span class="ic">${ico("bolt")}</span><span><b>ارسال ${w1} در شیراز</b><span>سفارش تا ساعت ۱۶</span></span></div>
+ <div><span class="ic">${ico("shield")}</span><span><b>تضمین رجیستری</b><span>واردکننده رسمی، قابل استعلام در همتا</span></span></div>
+ <div><span class="ic">${ico("return")}</span><span><b>۷ روز ضمانت بازگشت</b><span>در صورت ایراد فنی</span></span></div>
+ <div><span class="ic">${ico("store")}</span><span><b>تحویل حضوری</b><span>از فروشگاه شیراز</span></span></div>
+</div></div></section>
+
+<section class="s"><div class="wrap"><div class="cats">${CATS.map(([n,k,soon])=>`<a class="cat" href="${soon?"#c-"+k:"#phones"}"><span class="ci">${CI[k]}</span>${n}</a>`).join("")}</div></div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap"><div class="deal">
+ <div class="ph"><img src="img/cut/iphone17pm.webp" alt="آیفون ۱۷ پرو مکس نارنجی"></div>
+ <div><span class="lb">${ico("clock","i s")} پیشنهاد امروز</span><h3>آیفون ۱۷ پرو مکس، ۲۵۶ گیگابایت</h3><div class="sp2">ZAA، نات‌اکتیو و رجیستر شده، ${G18}</div><div class="sp2">رنگ نارنجی، موجود در انبار شیراز</div></div>
+ <div class="pz"><div class="cd" id="cd"></div><div><s>${fa(ip.w)}</s><em>٪${fa(pct(ip))}</em></div><b>${fa(ip.p)} <small style="font-size:16px;font-weight:500">تومان</small></b><a class="btn y" href="#p-iphone17pm">مشاهده و خرید</a></div>
+</div></div></section>
+
+${rail("r1","گوشی‌های سامسونگ","همه رجیستر شده با ۱۸ ماه گارانتی",P.filter(p=>p.b==="samsung"),'data-brand="samsung"')}
+
+<section class="s"><div class="wrap pair">
+ <a class="bnr b1" href="#p-note17promax"><div><h3>ردمی نوت ۱۷ پرو مکس</h3><p>5G، ۲۵۶ گیگابایت، رم ۸ یا ۱۲، نسخه گلوبال</p><span class="btn n sm">از ${mil(152.5e6)} تومان</span></div><div class="im2"><img src="img/cut/note17promax12.webp" alt=""></div></a>
+ <a class="bnr b2" href="#p-pococ85"><div><h3>پوکو C85</h3><p>۲۵۶ گیگابایت و رم ۸، صفحه بزرگ با قیمت اقتصادی</p><span class="btn n sm">${mil(61.5e6)} تومان</span></div><div class="im2"><img src="img/cut/pococ85.webp" alt=""></div></a>
+</div></section>
+
+${rail("r2","گوشی‌های شیائومی و پوکو","ردمی، ردمی نوت و پوکو با گارانتی شرکتی",P.filter(p=>p.b==="xiaomi"),'data-brand="xiaomi"')}
+
+<section class="s"><div class="wrap"><div class="sh"><div><h2>گوشی به اندازه بودجه</h2><p>از گوشی ساده تا پرچمدار</p></div></div><div class="budget">${[["تا ۵۰ میلیون",0],["۵۰ تا ۱۰۰ میلیون",1],["۱۰۰ تا ۲۰۰ میلیون",2],["بالای ۲۰۰ میلیون",3]].map(([t,i])=>`<a class="bud" href="#phones" data-price="${i}"><small>گوشی</small><b>${t}</b><span>${fa(P.filter(p=>p.v.some(v=>inBand(v.p,i))).length)} مدل ${ico("chev","i s")}</span></a>`).join("")}</div></div></section>
+
+${rail("r3","زیر ۷۰ میلیون تومان","گوشی‌های اقتصادی با گارانتی",P.filter(p=>p.v.some(v=>inBand(v.p,4))),'data-price="4"')}
+
+<section class="s"><div class="wrap"><div class="sh"><div><h2>برندها</h2></div></div><div class="brands">${[["apple","APPLE"],["samsung","SAMSUNG"],["xiaomi","XIAOMI"],["poco","POCO"],["motorola","motorola"],["nokia","NOKIA"]].map(([k,n])=>`<a class="brand" href="#phones" data-brand="${k}"><span class="ltr">${n}</span><small>${fa(P.filter(p=>hasB(p,k)).length)} مدل</small></a>`).join("")}</div></div></section>
+
+<section class="s" id="regsec"><div class="wrap reg2">
+ <div><h3>گوشی رجیستر شده بخرید، و خودتان استعلام بگیرید</h3><p class="mute" style="margin:8px 0 0;max-width:46ch">دنا همراه واردکننده رسمی است و همه گوشی‌ها با تضمین رجیستری فروخته می‌شوند. بعد از خرید، شناسه (IMEI) را در سامانه همتا استعلام کنید. اگر گوشی رجیستر نبود، کامل پس گرفته می‌شود.</p><div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="btn n" href="https://hamta.ntsw.ir">ورود به سامانه همتا</a><a class="btn o" href="#home" data-soon>راهنمای کامل رجیستری</a></div></div>
+ <div class="steps"><div>شماره <span class="code ltr">*#06#</span> را بگیرید تا IMEI گوشی نمایش داده شود.</div><div>کد <span class="code ltr">*7777#</span> را بگیرید یا به سایت hamta.ntsw.ir بروید.</div><div>IMEI را وارد کنید. وضعیت «رجیستر شده» باید نمایش داده شود.</div></div>
+</div></section>
+
+${BNPL?`<section class="s"><div class="wrap aqsat">
+ <div><h3>خرید اقساطی گوشی</h3><p style="margin:8px 0 0;max-width:46ch">گوشی را امروز ببرید و مبلغ را بین ۶ تا ۲۴ ماه تقسیم کنید. ماشین‌حساب روبه‌رو برآورد ماهانه را نشان می‌دهد.</p><a class="btn n" style="margin-top:16px" href="#aqsat">شرایط خرید اقساطی</a></div>
+ ${calcBox("hc")}
+</div></section>`:""}
+
+<section class="s"><div class="wrap hamb">
+ <div><h3>همکار هستید؟ قیمت عمده بگیرید</h3><ul><li>${ico("check","i s")} لیست قیمت روزانه برای مغازه‌داران و فروشندگان</li><li>${ico("check","i s")} خرید سریع از لیست، بدون گشتن در سایت</li><li>${ico("check","i s")} فاکتور رسمی واردکننده و ارسال به سراسر کشور</li></ul><a class="btn y" href="#hamkar">درخواست پنل همکار</a></div>
+ <div class="psheet"><div style="font-weight:600;border-color:var(--navy)"><span>مدل</span><span>تکی</span><span>همکار</span></div>${["iphone17pm","s26ultra","a57","note17promax","redmi17"].map(id=>{const p=byId[id];return `<div><span>${p.sh}</span><span>${mil(minP(p))}</span><span class="blur">${mil(minP(p)*.97)}</span></div>`}).join("")}</div>
+</div></section>
+
+<section class="s"><div class="wrap shop">
+ <div class="a"><h3>فروشگاه دنا همراه در شیراز</h3><p class="mute" style="margin:0">گوشی را آنلاین سفارش دهید و «تحویل حضوری» را انتخاب کنید. پیامک آماده‌بودن سفارش را که گرفتید، با کد سفارش مراجعه کنید.</p>
+  <div class="ad">${ico("pin")}<span>شیراز، خیابان فرهنگ‌شهر (بلوار شهید رجایی)، جنب کوچه ۳۶، ساختمان طبیعت، بلوک A، طبقه اول، واحد ۱۴</span></div>
+  <div class="ad">${ico("phone")}<a href="tel:${TEL}" class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</a></div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="btn n" href="#shiraz">جزئیات تحویل حضوری</a><a class="btn g" href="${waLink("سلام، درباره خرید حضوری سؤال دارم")}">${ico("wa","i s")}واتساپ</a></div></div>
+ <div class="b"><span style="font-size:14px;color:#c7d2e1">نزدیک‌ترین زمان ارسال در شیراز</span><b style="font-size:24px;color:var(--yel);margin-top:-8px">${w1}، ${w2}</b>
+  <ul class="shopl"><li>${ico("bolt","i s")}<span>ارسال همان روز با پیک، برای سفارش‌های تا ساعت ۱۶</span></li><li>${ico("store","i s")}<span>تحویل حضوری رایگان، پس از پیامک آماده‌بودن</span></li><li>${ico("truck","i s")}<span>سایر شهرها با پست پیشتاز</span></li></ul></div>
+</div></section>`};
+
+const BANDS=[[0,50e6],[50e6,100e6],[100e6,200e6],[200e6,1e12],[0,70e6]];/* last one is only reached from the home page rail */
+const BANDL=["تا ۵۰ میلیون","۵۰ تا ۱۰۰ میلیون","۱۰۰ تا ۲۰۰ میلیون","بالای ۲۰۰ میلیون","زیر ۷۰ میلیون"];
+function inBand(m,i){return m!=null&&m>=BANDS[i][0]&&m<BANDS[i][1]}
+function calcBox(k){const opts=P.filter(p=>minP(p)&&minP(p)>=20e6);return `<div class="calc" data-calc="${k}"><label style="font-weight:600;font-size:14px" for="${k}-p">کدام گوشی؟</label><select id="${k}-p" data-act="calc">${opts.map(p=>`<option value="${p.id}" ${p.id==="note17promax"?"selected":""}>${p.sh}، ${mil(minP(p))}</option>`).join("")}</select><div style="font-weight:600;font-size:14px;margin-top:12px">چند ماه؟</div><div class="mrow">${[6,12,18,24].map(m=>`<button type="button" data-act="months" data-m="${m}" class="${m===12?"on":""}">${fa(m)} ماه</button>`).join("")}</div><div class="res"><span>برآورد قسط ماهانه</span><b data-out>—</b></div><div class="mute" style="font-size:12px;margin-top:8px">برآورد بدون کارمزد. مبلغ نهایی را سرویس اعتباری تعیین می‌کند.</div></div>`}
+function runCalc(box){const id=box.querySelector("select").value,m=+(box.querySelector(".mrow .on")||{}).dataset?.m||12;box.querySelector("[data-out]").textContent=fa(Math.round(minP(byId[id])/m/1e4)*1e4)+" تومان"}
+
+/* CATEGORY */
+const F={b:new Set(),pr:null,st:new Set(),ram:new Set(),net:new Set(),today:false,avail:false,sort:"pop"};
+const SORTS=[["pop","مرتبط‌ترین"],["new","جدیدترین"],["cheap","ارزان‌ترین"],["exp","گران‌ترین"],["disc","بیشترین تخفیف"]];
+const todayL=()=>`ارسال ${shirazWhen()[0]}`;
+const vmatch=v=>(F.pr==null||inBand(v.p,F.pr))&&(!F.st.size||F.st.has(v.st))&&(!F.ram.size||F.ram.has(v.ram));
+const match=p=>{
+ if(F.b.size&&![...F.b].some(k=>hasB(p,k)))return false;
+ if(F.net.size&&!F.net.has(p.net))return false;
+ if((F.today||F.avail)&&!minP(p))return false;
+ return p.v.some(vmatch)};
+const sorted=l=>{const a=[...l],mv=p=>p.v.filter(vmatch),mp=p=>minP({v:mv(p)})??Infinity,mx=p=>minP({v:mv(p)})||0;
+ if(F.sort==="new")a.sort((x,y)=>y.n-x.n);
+ if(F.sort==="cheap")a.sort((x,y)=>mp(x)-mp(y));if(F.sort==="exp")a.sort((x,y)=>mx(y)-mx(x));
+ if(F.sort==="disc")a.sort((x,y)=>Math.max(...mv(y).map(pct))-Math.max(...mv(x).map(pct)));return a};
+const cnt=fn=>fa(P.filter(fn).length);
+const facets=()=>{
+ const sts=[...new Set(P.flatMap(p=>p.v.map(v=>v.st)).filter(Boolean))].sort((a,b)=>a-b),rams=[...new Set(P.flatMap(p=>p.v.map(v=>v.ram)).filter(Boolean))].sort((a,b)=>a-b);
+ const cb=(k,val,label,c)=>`<label><input type="checkbox" data-f="${k}" value="${val}" ${F[k].has(k==="b"||k==="net"?val:+val)?"checked":""}>${label}<small>${c}</small></label>`;
+ return `<label class="fsw"><span>${ico("bolt","i s")} ${todayL()} در شیراز</span><input class="sr" type="checkbox" data-f="today" ${F.today?"checked":""}><span class="sw"></span></label>
+ <label class="fsw"><span>فقط کالاهای قیمت‌دار</span><input class="sr" type="checkbox" data-f="avail" ${F.avail?"checked":""}><span class="sw"></span></label>
+ <details class="fg" open><summary>برند ${ico("down","i s")}</summary><div class="fo">${Object.entries(BF).map(([k,n])=>cb("b",k,n,cnt(p=>hasB(p,k)))).join("")}</div></details>
+ <details class="fg" open><summary>محدوده قیمت ${ico("down","i s")}</summary><div class="fo">${BANDL.map((l,i)=>i>3&&F.pr!==i?"":`<label><input type="radio" name="pr" data-f="pr" value="${i}" ${F.pr===i?"checked":""}>${l}<small>${cnt(p=>p.v.some(v=>inBand(v.p,i)))}</small></label>`).join("")}${F.pr!=null?`<button type="button" class="lnk" data-act="clrpr" style="justify-self:start;font-size:14px">حذف محدوده</button>`:""}</div></details>
+ <details class="fg" open><summary>حافظه داخلی ${ico("down","i s")}</summary><div class="fo">${sts.map(s=>cb("st",s,fd(s)+" گیگابایت",cnt(p=>p.v.some(v=>v.st===s)))).join("")}</div></details>
+ <details class="fg"><summary>حافظه رم ${ico("down","i s")}</summary><div class="fo">${rams.map(s=>cb("ram",s,fd(s)+" گیگابایت",cnt(p=>p.v.some(v=>v.ram===s)))).join("")}</div></details>
+ <details class="fg"><summary>شبکه ${ico("down","i s")}</summary><div class="fo">${["5G","4G","2G"].map(n=>cb("net",n,n,cnt(p=>p.net===n))).join("")}</div></details>
+ <details class="fg"><summary>وضعیت رجیستری ${ico("down","i s")}</summary><div class="fo"><label><input type="checkbox" checked disabled>رجیستر شده<small>${fa(P.length)}</small></label><p class="mute" style="font-size:12px;margin:4px 0 0">همه گوشی‌های دنا همراه رجیستر شده هستند.</p></div></details>`};
+const applied=()=>{const a=[];
+ F.b.forEach(k=>a.push(["b",k,BF[k]]));if(F.pr!=null)a.push(["pr",F.pr,BANDL[F.pr]]);F.st.forEach(s=>a.push(["st",s,fd(s)+" گیگ"]));F.ram.forEach(s=>a.push(["ram",s,"رم "+fd(s)]));F.net.forEach(s=>a.push(["net",s,s]));
+ if(F.today)a.push(["today",1,todayL()]);if(F.avail)a.push(["avail",1,"قیمت‌دار"]);
+ return a.length?`<div class="applied">${a.map(([k,v,l])=>`<button type="button" data-act="rmf" data-k="${k}" data-v="${v}">${l} ${ico("x","i s")}</button>`).join("")}<button type="button" class="clr" data-act="clrall">حذف همه</button></div>`:""};
+const plpGrid=()=>{const l=sorted(P.filter(match));return l.length?`<div class="grid">${l.map(p=>card(p,p.v.filter(vmatch))).join("")}</div>`:`<div class="emptyst"><b>گوشی‌ای با این فیلترها پیدا نشد</b><p class="mute">چند فیلتر را بردارید یا با ما تماس بگیرید تا موجودی را بپرسید.</p><button type="button" class="btn o sm" data-act="clrall">حذف همه فیلترها</button></div>`};
+const plpRes=()=>`${applied()}<div class="toolbar"><span class="lb">${ico("sort","i s")} مرتب‌سازی:</span>${SORTS.map(([k,l])=>`<button type="button" class="sortb ${F.sort===k?"on":""}" data-act="sort" data-k="${k}">${l}</button>`).join("")}<span class="sp"></span><span class="ct">${fa(P.filter(match).length)} کالا</span></div>${plpGrid()}`;
+const phones=()=>`<div class="wrap"><div class="crumb"><a href="#home">دنا همراه</a>${ico("chev","i s")}<span>گوشی موبایل</span></div>
+ <div class="sh" style="margin-bottom:4px"><div><h1 style="font-size:clamp(24px,2.4vw,32px)">گوشی موبایل</h1><p>${fa(P.length)} مدل، همه رجیستر شده با گارانتی، قیمت‌ها به‌روز ۲۳ آذر</p></div></div>
+ <div class="bchips">${Object.entries(BF).map(([k,n])=>{const p=P.find(x=>hasB(x,k));return `<button type="button" data-act="brand" data-k="${k}" class="${F.b.has(k)?"on":""}"><img src="img/cut/${p.id}.webp" alt="">${n}</button>`}).join("")}</div>
+ <div class="plp"><aside class="fpanel" id="fpanel"><div class="fh">${ico("filter","i s")} فیلترها <button type="button" class="lnk" data-act="clrall" style="font-size:14px">حذف همه</button></div>${facets()}</aside>
+ <div><div class="mfilter"><button type="button" data-act="mfilter">${ico("filter","i s")} فیلترها${(()=>{const n=F.b.size+F.st.size+F.ram.size+F.net.size+(F.pr!=null)+F.today+F.avail;return n?` (${fa(n)})`:""})()}</button></div><div id="plpres">${plpRes()}</div></div></div></div>`;
+/* re-render a filter list without losing open sections, scroll position or keyboard focus */
+const redraw=(el,sc,html)=>{const op=[...el.querySelectorAll("details")].map(d=>d.open),y=sc.scrollTop,ae=document.activeElement,fc=ae&&el.contains(ae)&&ae.dataset.f?`[data-f="${ae.dataset.f}"][value="${ae.value}"]`:"";
+ el.innerHTML=html;el.querySelectorAll("details").forEach((d,i)=>d.open=op[i]);sc.scrollTop=y;const n=fc&&el.querySelector(fc);n&&n.focus({preventScroll:true})};
+const refreshPlp=()=>{const r=$("#plpres");if(!r)return;r.innerHTML=plpRes();const f=$("#fpanel");if(f){redraw(f,f,`<div class="fh">${ico("filter","i s")} فیلترها <button type="button" class="lnk" data-act="clrall" style="font-size:14px">حذف همه</button></div>`+facets())}
+ $$(".bchips button").forEach(b=>b.classList.toggle("on",F.b.has(b.dataset.k)));const mf=$(".mfilter button");if(mf){const n=F.b.size+F.st.size+F.ram.size+F.net.size+(F.pr!=null)+F.today+F.avail;mf.innerHTML=`${ico("filter","i s")} فیلترها${n?` (${fa(n)})`:""}`}
+ if($("#sheet").classList.contains("fsheet")){const sb=$("#sheet .shb");redraw(sb,sb,facets());$("#sheet .shf .btn.n").textContent=`نمایش ${fa(P.filter(match).length)} کالا`}};
+const resetF=()=>{F.b.clear();F.st.clear();F.ram.clear();F.net.clear();F.pr=null;F.today=F.avail=false};
+
+/* PRODUCT */
+let S={id:null,c:0,k:0,tab:"intro"};
+const curV=()=>byId[S.id].v[S.k];
+const pick=(p,c,st,ram)=>{let k=p.v.findIndex(v=>v.c===c&&v.st===st&&v.ram===ram);if(k<0)k=p.v.findIndex(v=>v.c===c);return k<0?0:k};
+const buyBox=p=>{const v=p.v[S.k],d=pct(v),[w1,w2]=shirazWhen(),it=inCart(p.id,S.k);
+ if(!v.p)return `<div class="seller"><svg class="mk2" viewBox="0 0 58 60" aria-hidden="true"><use href="#logo-mark"/></svg><span><b>دنا همراه</b><br><span class="mute">واردکننده رسمی، ${p.g||""}</span></span></div>
+ <div class="callbox"><b>قیمت روز را بپرسید</b><span class="mute" style="font-size:14px">قیمت این مدل با نوسان ارز تغییر می‌کند. با یک تماس یا پیام، قیمت امروز و موجودی را اعلام می‌کنیم.</span><a class="btn n full" href="tel:${TEL}">${ico("phone","i s")} تماس: <span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span></a><a class="btn g full" href="${waLink("سلام، قیمت روز "+p.en+" "+memL(v).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c))+" را می‌خواستم")}">${ico("wa","i s")} پرسیدن قیمت در واتساپ</a><button type="button" class="btn o full" data-act="notify">${ico("bell","i s")} موجود شد خبرم کن</button></div>`;
+ return `<div class="seller"><svg class="mk2" viewBox="0 0 58 60" aria-hidden="true"><use href="#logo-mark"/></svg><span><b>دنا همراه</b><br><span class="mute">واردکننده رسمی، ${p.g||"گارانتی فروشگاه"}</span></span></div>
+ <div class="ln">${ico("bolt","i s")}<span><b class="ok2">موجود، ارسال ${w1} در شیراز</b><span class="mute">${w2}، تحویل ۱۶ تا ۲۱، ${sameDay()?"سفارش تا ساعت ۱۶":"سفارش‌های بعد از ۱۶ فردا ارسال می‌شوند"}</span></span></div>
+ <div class="ln">${ico("store","i s")}<span><b>تحویل حضوری از فروشگاه شیراز</b><span class="mute">رایگان، پس از پیامک آماده‌بودن</span></span></div>
+ <div class="ln">${ico("truck","i s")}<span><b>سایر شهرها</b><span class="mute">تحویل ${day(addD(2))} تا ${day(addD(4))}</span></span></div>
+ <div class="pbig">${d?`<div class="w"><s>${fa(v.w)}</s><em>٪${fa(d)}</em></div>`:""}<b>${fa(v.p)}<small>تومان</small></b></div>
+ ${BNPL&&v.p>=20e6?`<button type="button" class="instl" data-act="instl"><span>یا ماهانه از <b>${fa(Math.round(v.p/24/1e4)*1e4)}</b> تومان در ۲۴ قسط</span><span class="lnk">محاسبه ${ico("chev","i s")}</span></button>`:""}
+ <div class="addwrap">${it?`<div class="qty"><button type="button" data-act="q" data-d="1" aria-label="افزایش" ${it.q>=MAXQ?"disabled":""}>+</button><b>${fa(it.q)}</b><button type="button" data-act="q" data-d="-1" aria-label="کاهش">${it.q>1?"−":ico("trash","i s")}</button></div><div class="incart">${ico("check","i s")} در سبد خرید شماست، <a class="lnk" href="#cart">مشاهده سبد</a></div>`:`<button type="button" class="btn y full" data-act="add">${ico("cart","i s")} افزودن به سبد خرید</button>`}</div>
+ <a class="helpl" href="${waLink("سلام، درباره "+p.en+" سؤال دارم")}">${ico("wa")}<span><b>سؤال دارید؟</b> در واتساپ بپرسید یا تماس بگیرید: <span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span></span></a>`};
+const specRows=p=>{const v=p.v[S.k];return [["مشخصات کلی"],["برند",B[p.b]],["مدل",`<span class="ltr">${p.en.replace(/^(Apple|Samsung|Xiaomi|Motorola|Nokia) /,"")}</span>`],["تعداد سیم‌کارت",p.sim],["شبکه",p.net],["حافظه"],["حافظه داخلی",v.st?fd(v.st)+" گیگابایت":null],["حافظه رم",v.ram?fd(v.ram)+" گیگابایت":null],["اصالت و خدمات"],["نسخه / منطقه",p.region],["وضعیت رجیستری",p.reg],["گارانتی",p.g],["محتویات جعبه",p.box||null]].filter(r=>r.length===1||r[1])};
+const product=id=>{const p=byId[id];if(!p)return notFound();
+ if(S.id!==id){S={id,c:p.v[0].c,k:0,tab:"intro"};const m=minP(p);if(m)S.k=p.v.findIndex(v=>v.p===m);S.c=p.v[S.k].c}
+ const v=p.v[S.k],mems=[...new Map(p.v.filter(x=>x.st).map(x=>[x.st+"-"+x.ram,x])).values()],rel=P.filter(x=>x.b===p.b&&x.id!==p.id).concat(P.filter(x=>x.b!==p.b)).slice(0,10);
+ return `<div class="wrap"><div class="crumb"><a href="#home">دنا همراه</a>${ico("chev","i s")}<a href="#phones">گوشی موبایل</a>${ico("chev","i s")}<a href="#phones" data-brand="${p.b}">گوشی ${B[p.b]}</a>${ico("chev","i s")}<span>${p.sh}</span></div>
+ <div class="pdp">
+  <div class="gal"><div class="main"><div class="bdg">${pct(v)?`<span class="d">٪${fa(pct(v))} تخفیف</span>`:""}</div><div class="acts"><button type="button" data-act="wish" class="${wish.has(p.id)?"on":""}" aria-label="علاقه‌مندی">${ico("heart","i s")}</button><button type="button" data-act="share" aria-label="اشتراک‌گذاری">${ico("share","i s")}</button><button type="button" data-act="notify" aria-label="اطلاع از تغییر قیمت">${ico("bell","i s")}</button><button type="button" data-act="soon" aria-label="مقایسه">${ico("compare","i s")}</button></div><img src="img/p/${p.id}.webp" alt="${p.fa}" width="720" height="720"></div>
+   ${p.col.length>1&&S.c!==(p.pc||0)?`<div class="note">تصویر مربوط به رنگ ${p.col[p.pc||0][0]} است.</div>`:""}
+   </div>
+  <div class="pinfo"><h1>${p.fa}${v.st?` ظرفیت ${fd(v.st)} گیگابایت و رم ${fd(v.ram)} گیگابایت`:""}</h1><div class="en">${p.en}${v.st?` / ${v.st}GB, ${v.ram}GB RAM`:""}</div>
+   <div class="rate"><span>${ico("star","i s")} هنوز امتیازی ثبت نشده</span><a href="#p-${p.id}" data-go="rv">اولین نظر را بنویسید</a><a href="#p-${p.id}" data-go="qa">پرسش و پاسخ</a></div>
+   <div class="spg">${[["حافظه داخلی",v.st?fd(v.st)+" گیگ":""],["رم",v.ram?fd(v.ram)+" گیگ":""],["شبکه",p.net||""],["سیم‌کارت",p.sim?"دو سیم":""],["نسخه",p.region||""],["گارانتی",p.g?"۱۸ ماه":""]].filter(x=>x[1]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("")}</div>
+   <div class="vg"><div class="vl">رنگ: <b>${p.col[S.c][0]}</b></div><div class="opts">${p.col.map((c,i)=>{const vv=p.v.filter(x=>x.c===i).map(x=>x.p).filter(Boolean);return `<button type="button" class="opt ${i===S.c?"on":""}" data-act="col" data-i="${i}"><i style="background:${c[1]}"></i>${c[0]}${p.col.length>1&&vv.length?`<small>${mil(Math.min(...vv))}</small>`:""}</button>`}).join("")}</div></div>
+   ${mems.length?`<div class="vg"><div class="vl">حافظه و رم: <b>${memL(v)}</b></div><div class="opts">${mems.map(m=>{const k=p.v.findIndex(x=>x.c===S.c&&x.st===m.st&&x.ram===m.ram);const on=m.st===v.st&&m.ram===v.ram;const vp=k>=0?p.v[k].p:null;return `<button type="button" class="opt memopt ${on?"on":""}" data-act="mem" data-st="${m.st}" data-ram="${m.ram}" ${k<0?"disabled":""}><span>${fd(m.st)} گیگ، رم ${fd(m.ram)}</span><small>${k<0?"ناموجود در این رنگ":vp?(vp===v.p||on?mil(vp):(vp>v.p?"+":"−")+mil(Math.abs(vp-v.p))):"تماس بگیرید"}</small></button>`}).join("")}</div></div>`:""}
+   <div class="vg"><div class="vl">وضعیت رجیستری: <b>${p.reg}</b><a class="lnk" href="#home" data-go="regsec">راهنمای همتا</a></div><div class="opts"><button class="opt on">${ico("shield","i s")} ${p.reg}<small class="ok">تضمین‌شده</small></button></div></div>
+   ${p.g?`<div class="vg"><div class="vl">گارانتی: <b>${p.g}</b></div><div class="opts"><button class="opt on">${ico("check","i s")} ${p.g}</button></div></div>`:""}
+   <div class="infobox">${ico("info","i s")}<span>${p.box?p.box+". ":""}دنا همراه واردکننده رسمی است. ${p.reg.includes("رجیستر")?"شناسه گوشی را بعد از خرید در سامانه همتا استعلام کنید. اگر رجیستر نبود، کامل پس گرفته می‌شود.":""}</span></div>
+  </div>
+  <div class="buy" id="buybox">${buyBox(p)}</div>
+ </div>
+ <nav class="ptabs" id="ptabs">${[["intro","معرفی"],["spec","مشخصات"],["rv","نظرات"],["qa","پرسش و پاسخ"]].map(([k,l],i)=>`<a href="#p-${p.id}" data-go="${k}" class="${i?"":"on"}">${l}</a>`).join("")}</nav>
+ <div class="psec" id="intro"><h2>معرفی ${p.sh}</h2><p>${p.fa} ${p.region&&!p.feature?`، نسخه ${p.region}، `:""}${p.reg.includes("رجیستر")?"رجیستر شده ":""}${p.g?"و با "+p.g+" ":""}از دنا همراه، واردکننده رسمی موبایل در شیراز.</p><p class="mute">متن بررسی کامل این گوشی (نقاط قوت، دوربین، باتری و مقایسه با رقبا) در اینجا قرار می‌گیرد.</p>
+  <h2 style="margin-top:24px;font-size:16px">لوازم جانبی مناسب این گوشی</h2><div class="acc">${[["قاب محافظ","مخصوص "+p.sh.split(" ").slice(1).join(" ")],["محافظ صفحه (گلس)","مات و شفاف"],["شارژر و کابل","شارژ سریع"],["هدفون و ایرباد","بلوتوث"]].map(([a,b])=>`<a href="#c-${a.startsWith("هدفون")?"buds":"acc"}"><span class="ai">${ico(a.startsWith("قاب")?"shield":a.startsWith("محافظ")?"phone":a.startsWith("شارژر")?"bolt":"headphones")}</span><span>${a}<small>${b}</small></span></a>`).join("")}</div></div>
+ <div class="psec" id="spec"><h2>مشخصات فنی</h2><div style="overflow-x:auto"><table class="spt">${specRows(p).map(r=>r.length===1?`<tr class="gh"><td colspan="2">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div></div>
+ <div class="psec" id="rv"><h2>نظرات خریداران</h2><div class="rv"><div class="sum"><b>هنوز نظری ثبت نشده</b><div class="stars">${[1,2,3,4,5].map(()=>ico("star","i")).join("")}</div><p class="mute" style="font-size:14px;margin:0">خریداران این گوشی پس از تحویل، با پیامک برای ثبت نظر دعوت می‌شوند و برچسب «خریدار» می‌گیرند.</p></div>
+  <form class="formx" data-form="rv"><b>نظر شما درباره ${p.sh}</b><div class="stars pick" role="group" aria-label="امتیاز شما">${[1,2,3,4,5].map(n=>`<button type="button" data-act="star" data-n="${n}" aria-pressed="false" aria-label="${fa(n)} از ۵">${ico("star","i")}</button>`).join("")}</div><textarea rows="3" placeholder="تجربه‌تان از این گوشی را بنویسید…" required></textarea><button class="btn n" style="justify-self:start">ثبت نظر</button></form></div></div>
+ <div class="psec" id="qa"><h2>پرسش و پاسخ</h2><form class="formx" data-form="qa" style="max-width:820px"><b>سؤالی درباره این گوشی دارید؟</b><span class="mute" style="font-size:14px">کارشناسان دنا همراه پاسخ می‌دهند و با پیامک خبرتان می‌کنیم.</span><textarea rows="2" placeholder="مثلاً: این نسخه از eSIM پشتیبانی می‌کند؟" required></textarea><button class="btn n" style="justify-self:start">ارسال پرسش</button></form></div>
+</div>
+${rail("rel","گوشی‌های مشابه","",rel)}
+<div class="mbar" id="mbar"></div>`};
+const mbar=p=>{const v=p.v[S.k],it=inCart(p.id,S.k);if(!v.p)return `<a class="btn n" href="tel:${TEL}">${ico("phone","i s")} تماس</a><a class="btn g" href="${waLink("سلام، قیمت روز "+p.en+" را می‌خواستم")}">${ico("wa","i s")} واتساپ</a>`;
+ return `${it?`<a class="btn n" href="#cart">${ico("check","i s")} مشاهده سبد (${fa(it.q)})</a>`:`<button type="button" class="btn y" data-act="add">افزودن به سبد</button>`}<div class="pp">${pct(v)?`<s>${fa(v.w)}</s>`:""}<b>${fa(v.p)} <small style="color:var(--ink);font-weight:500">تومان</small></b><small>ارسال ${shirazWhen()[0]} در شیراز</small></div>`};
+const stickyP=p=>{const v=p.v[S.k];return `<div class="wrap"><img src="img/p/${p.id}.webp" alt=""><div class="t"><b>${p.sh}</b><small>${[p.col[S.c][0],memL(v),p.reg].filter(Boolean).join("، ")}</small></div>${v.p?`<span class="p">${fa(v.p)} <small style="font-size:14px;font-weight:500">تومان</small></span><button type="button" class="btn y" data-act="add">${inCart(p.id,S.k)?"افزودن یک عدد دیگر":"افزودن به سبد"}</button>`:`<a class="btn n" href="tel:${TEL}">تماس برای قیمت</a>`}</div>`};
+const refreshPdp=()=>{const p=byId[S.id];const y=scrollY;$("#app").innerHTML=product(S.id);afterPdp(p);scrollTo(0,y)};
+let pio;const afterPdp=p=>{$("#mbar").innerHTML=mbar(p);$("#stickyp").innerHTML=stickyP(p);pio&&pio.disconnect();pio=new IntersectionObserver(e=>{$("#stickyp").classList.toggle("on",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{rootMargin:"-120px 0px 0px 0px"});pio.observe($("#buybox"))};
+const refreshBuy=()=>{const p=byId[S.id];$("#buybox").innerHTML=buyBox(p);$("#mbar").innerHTML=mbar(p);$("#stickyp").innerHTML=stickyP(p)};
+
+/* CART */
+const ship={sh:["پیک شیراز",0],pk:["تحویل حضوری از فروشگاه",0],po:["پست پیشتاز (سایر شهرها)",90000]};
+const OTHER="سایر شهرها";
+const shipL=k=>ship[k][0]+(k==="sh"?` (ارسال ${sameDay()?"همان روز":"فردا"})`:"");
+let CK={step:1,mob:"",ok:false,name:"",city:"شیراز",city2:"",addr:"",post:"",ship:"sh",pay:"gw"};
+const sub=()=>cart.reduce((s,x)=>s+byId[x.id].v[x.k].p*x.q,0);
+const disc=()=>cart.reduce((s,x)=>{const v=byId[x.id].v[x.k];return s+(v.w?(v.w-v.p)*x.q:0)},0);
+const cartPage=()=>{if(!cart.length)return `<div class="wrap"><div class="okpage"><div class="big" style="background:var(--soft);color:var(--mute)">${ico("cart")}</div><h1>سبد خرید شما خالی است</h1><p class="mute">گوشی دلخواهتان را پیدا کنید. سفارش تا ساعت ۱۶، همان روز در شیراز تحویل می‌شود.</p><a class="btn y" href="#phones">مشاهده گوشی‌ها</a></div></div>${rail("rc","پیشنهاد برای شما","",P.slice(0,8))}`;
+ const s=sub(),d=disc(),[w1,w2]=shirazWhen();
+ return `<div class="wrap"><div class="crumb"><a href="#home">دنا همراه</a>${ico("chev","i s")}<span>سبد خرید</span></div><div class="cartg"><div><h2 style="margin:0 0 8px;font-size:24px;font-weight:600">سبد خرید <span class="mute" style="font-size:16px;font-weight:500">${fa(cartN())} کالا</span></h2>
+ ${cart.map(x=>{const p=byId[x.id],v=p.v[x.k];return `<div class="citem"><a class="ci2" href="#p-${p.id}"><img src="img/p/${p.id}.webp" alt=""></a><div><a class="nm2" href="#p-${p.id}">${p.sh}</a><div class="meta"><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${p.col[v.c][1]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></i> ${p.col[v.c][0]}</span>${v.st?`<span>${memL(v)}</span>`:""}<span>${ico("shield","i s")} ${p.reg}</span>${p.g?`<span>${p.g}</span>`:""}</div><div class="meta" style="color:var(--grn);font-weight:600">${ico("bolt","i s")} ارسال ${w1} در شیراز</div></div><div class="side"><div class="qty"><button type="button" data-act="cq" data-id="${x.id}" data-k="${x.k}" data-d="1" aria-label="افزایش" ${x.q>=MAXQ?"disabled":""}>+</button><b>${fa(x.q)}</b><button type="button" data-act="cq" data-id="${x.id}" data-k="${x.k}" data-d="-1" aria-label="کاهش">${x.q>1?"−":ico("trash","i s")}</button></div><div style="text-align:left">${v.w?`<s class="mute" style="font-size:14px">${fa(v.w*x.q)}</s><br>`:""}<b>${fa(v.p*x.q)}</b> <small>تومان</small></div></div></div>`}).join("")}
+ <div class="helpl" style="margin-top:16px">${ico("phone")}<span>قبل از پرداخت سؤالی دارید؟ <a class="lnk" href="tel:${TEL}"><span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span></a> یا <a class="lnk" href="${waLink("سلام، درباره سبد خریدم سؤال دارم")}">واتساپ</a></span></div></div>
+ <aside class="sumbox"><div class="r"><span>قیمت کالاها (${fa(cartN())})</span><span>${fa(s+d)} تومان</span></div>${d?`<div class="r" style="color:var(--red)"><span>تخفیف</span><span>${fa(d)}− تومان</span></div>`:""}<div class="r"><span>هزینه ارسال</span><span class="mute">در مرحله بعد</span></div><div class="r t"><span>جمع سبد</span><span>${fa(s)} تومان</span></div>
+ <div class="hint">${ico("bolt","i s")} ارسال ${w1} (${w2}) در شیراز و تحویل حضوری رایگان است.</div>${s>400e6?`<div class="infobox" style="margin:0">${ico("info","i s")}<span>سقف یک تراکنش درگاه بانکی محدود است. مبالغ بالاتر را می‌توانید در دو مرحله یا با شارژ کیف پول بپردازید.</span></div>`:""}
+ <a class="btn y full" href="#checkout">ادامه و ثبت سفارش</a><div class="hint" style="text-align:center">بدون نیاز به ثبت‌نام؛ فقط با شماره موبایل</div></aside></div></div>`};
+
+/* CHECKOUT */
+const ckPage=()=>{if(!cart.length)return cartPage();const s=sub(),sc=ship[CK.ship][1],tot=s+sc,[w1,w2]=shirazWhen();
+ const st=(n,t,body,done)=>`<div class="ckcard"><h3>${fa(n)}. ${t}${CK.step>n?`<a class="lnk" href="#checkout" data-act="ckgo" data-s="${n}">ویرایش</a>`:""}</h3>${CK.step===n?body:CK.step>n?`<div class="done">${done}</div>`:""}</div>`;
+ const isSh=CK.city==="شیراز";
+ if(!isSh&&CK.ship!=="po")CK.ship="po";
+ return `<div class="wrap" style="max-width:1100px"><div class="stepbar">${["موبایل","آدرس","ارسال","پرداخت"].map((l,i)=>`<div class="${CK.step>i+1?"dn":CK.step===i+1?"on":""}">${l}</div>`).join("")}</div><div class="cartg"><div>
+ ${st(1,"ورود با شماره موبایل",`<p class="mute" style="margin:4px 0 0;font-size:14px">کد تأیید پیامک می‌شود. حساب کاربری با همین شماره ساخته می‌شود.</p>
+  <form data-form="mob"><div class="fld" id="fmob"><label for="mob">شماره موبایل</label><input id="mob" type="tel" inputmode="numeric" dir="ltr" placeholder="09xx xxx xxxx" value="${CK.mob}" autocomplete="tel"><span class="err">شماره را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.</span></div>
+  <div id="otpw" style="${CK.mob?"":"display:none"}"><div class="fld"><label>کد ۵ رقمی ارسال‌شده به <span class="ltr">${fd(CK.mob)}</span></label><div class="otp">${[0,1,2,3,4].map(i=>`<input inputmode="numeric" maxlength="1" aria-label="رقم ${fa(i+1)}" data-otp="${i}">`).join("")}</div><span class="mute" style="font-size:12px">در نمونه اولیه، هر کد ۵ رقمی پذیرفته می‌شود.</span><button type="button" class="lnk resend" id="resend" data-act="resend"></button></div></div>
+  <button class="btn n" id="mobbtn" style="margin-top:16px">${CK.mob?"تأیید و ادامه":"ارسال کد تأیید"}</button></form>`,`<span class="ltr">${fd(CK.mob)}</span> ${ico("check","i s")}`)}
+ ${st(2,"آدرس تحویل",`<form data-form="addr"><div class="two"><div class="fld"><label for="nm">نام و نام خانوادگی تحویل‌گیرنده</label><input id="nm" required value="${esc(CK.name)}" autocomplete="name"></div><div class="fld"><label for="city">شهر</label><select id="city">${["شیراز","مرودشت","کازرون","فسا","جهرم","سایر شهرها"].map(c=>`<option ${c===CK.city?"selected":""}>${c}</option>`).join("")}</select></div></div>
+  <div class="fld" id="fcity2" ${CK.city===OTHER?"":"hidden"}><label for="city2">نام شهر</label><input id="city2" value="${esc(CK.city2)}" placeholder="مثلاً: اصفهان" autocomplete="address-level2"><span class="err">نام شهر را وارد کنید.</span></div>
+  <div class="fld"><label for="ad">نشانی</label><textarea id="ad" rows="2" required placeholder="خیابان، کوچه، پلاک، واحد">${esc(CK.addr)}</textarea></div><div class="fld" style="max-width:260px"><label for="pc">کد پستی (اختیاری)</label><input id="pc" inputmode="numeric" dir="ltr" value="${esc(CK.post)}"></div><button class="btn n" style="margin-top:16px">ادامه</button></form>`,`${esc(CK.name)}، ${esc(CK.city===OTHER?CK.city2:CK.city)}، ${esc(CK.addr)}`)}
+ ${st(3,"روش و زمان ارسال",`<div class="radio">${(isSh?["sh","pk","po"]:["po"]).map(k=>`<label><input type="radio" name="ship" value="${k}" data-act="ship" ${CK.ship===k?"checked":""}><span class="tx2"><b>${shipL(k)}</b><small>${k==="sh"?`${w1}، ${w2}، بازه ۱۶ تا ۲۱`:k==="pk"?"حدود ۲ ساعت پس از ثبت، با پیامک آماده‌بودن":`تحویل ${day(addD(2))} تا ${day(addD(4))}`}</small></span><span class="pr2">${ship[k][1]?fa(ship[k][1])+" تومان":"رایگان"}</span></label>`).join("")}</div><button type="button" class="btn n" style="margin-top:16px" data-act="ckgo" data-s="4">ادامه</button>`,shipL(CK.ship))}
+ ${st(4,"پرداخت",`<div class="radio">${[["gw","پرداخت آنلاین با درگاه بانکی","همه کارت‌های عضو شتاب","card"],["bnpl","خرید اقساطی","از طریق سرویس اعتباری طرف قرارداد","split"],["wl","کیف پول دنا همراه","برای مبالغ بالاتر از سقف درگاه","tag"]].filter(x=>BNPL||x[0]!=="bnpl").map(([k,a,b,i])=>`<label><input type="radio" name="pay" value="${k}" data-act="pay" ${CK.pay===k?"checked":""}>${ico(i)}<span class="tx2"><b>${a}</b><small>${b}</small></span></label>`).join("")}</div>${tot>400e6?`<div class="infobox">${ico("info","i s")}<span>مبلغ سفارش از سقف یک تراکنش بانکی بیشتر است. پرداخت در دو مرحله انجام می‌شود.</span></div>`:""}<button type="button" class="btn y full" style="margin-top:16px" data-act="pay-now">پرداخت ${fa(tot)} تومان</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">نمونه اولیه: پرداختی انجام نمی‌شود و اطلاعاتی ارسال نمی‌شود.</p>`,"")}
+ </div><aside class="sumbox"><b>خلاصه سفارش</b>${cart.map(x=>{const p=byId[x.id],v=p.v[x.k];return `<div class="r" style="font-size:14px"><span>${p.sh} ${x.q>1?"× "+fa(x.q):""}</span><span>${mil(v.p*x.q)}</span></div>`}).join("")}<div class="r"><span>هزینه ارسال</span><span>${sc?fa(sc)+" تومان":"رایگان"}</span></div><div class="r t"><span>مبلغ قابل پرداخت</span><span>${fa(tot)} تومان</span></div><div class="hint">${ico("return","i s")} ۷ روز ضمانت بازگشت، ${ico("shield","i s")} تضمین رجیستری</div></aside></div></div>`};
+let otT;const RESEND=60;
+const otpTick=()=>{clearInterval(otT);const run=()=>{const b=$("#resend");if(!b)return clearInterval(otT);const s=Math.ceil(RESEND-(Date.now()-(CK.sent||0))/1000);b.disabled=s>0;b.textContent=s>0?`ارسال مجدد کد تا ${fa(s)} ثانیه دیگر`:"ارسال مجدد کد";if(s<=0)clearInterval(otT)};otT=setInterval(run,1000);run()};
+let lastOrder=null;
+const okPage=()=>!lastOrder?`<div class="wrap"><div class="okpage"><h1>سفارشی برای نمایش نیست</h1><p class="mute">برای دیدن وضعیت سفارش، کد سفارش و شماره موبایل را در بخش رهگیری وارد کنید.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn n" href="#account">رهگیری سفارش</a><a class="btn o" href="#home">بازگشت به فروشگاه</a></div></div></div>`:`<div class="wrap"><div class="okpage"><div class="big">${ico("check")}</div><h1>سفارش شما ثبت شد</h1><p class="mute">کد سفارش</p><div class="code2">DH-${fd(lastOrder.id)}</div><p>${lastOrder.ship}. وضعیت سفارش با پیامک به <span class="ltr">${fd(lastOrder.mob)}</span> اطلاع داده می‌شود.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn n" href="#account">رهگیری سفارش</a><a class="btn o" href="#home">بازگشت به فروشگاه</a></div><p class="protonote">این صفحه نمونه اولیه است. سفارشی ثبت نشده است.</p></div></div>`;
+
+/* FAVOURITES */
+const wishPage=()=>{const l=[...wish].reverse().map(id=>byId[id]);
+ if(!l.length)return `<div class="wrap"><div class="okpage"><div class="big" style="background:var(--soft);color:var(--mute)">${ico("heart")}</div><h1>هنوز گوشی‌ای ذخیره نکرده‌اید</h1><p class="mute">در صفحه هر گوشی، روی نشان قلب بزنید تا اینجا ذخیره شود.</p><a class="btn y" href="#phones">مشاهده گوشی‌ها</a></div></div>`;
+ return `<div class="wrap"><div class="crumb"><a href="#home">دنا همراه</a>${ico("chev","i s")}<span>علاقه‌مندی‌ها</span></div><div class="sh"><div><h1>علاقه‌مندی‌ها</h1><p>${fa(l.length)} گوشی، ذخیره‌شده در همین مرورگر</p></div></div><div class="grid">${l.map(p=>`<div class="wcard">${card(p)}<button type="button" class="unw" data-act="unwish" data-id="${p.id}" aria-label="حذف ${p.sh} از علاقه‌مندی‌ها">${ico("heart","i s")}</button></div>`).join("")}</div></div>`};
+
+/* ACCOUNT */
+const account=()=>`<div class="wrap" style="max-width:560px"><div class="okpage" style="text-align:right"><h1 style="text-align:center">ورود یا ثبت‌نام</h1><p class="mute" style="text-align:center">با شماره موبایل وارد شوید. رمز عبور لازم نیست.</p><form data-form="login"><div class="fld"><label for="lm">شماره موبایل</label><input id="lm" type="tel" inputmode="numeric" dir="ltr" placeholder="09xx xxx xxxx"></div><button class="btn y full" style="margin-top:16px">ارسال کد تأیید</button></form>
+ <hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><h3 style="margin:0 0 4px">رهگیری سفارش بدون ورود</h3><form data-form="track"><div class="two"><div class="fld"><label for="tc">کد سفارش</label><input id="tc" dir="ltr" placeholder="DH-14051"></div><div class="fld"><label for="tm">شماره موبایل</label><input id="tm" type="tel" inputmode="numeric" dir="ltr"></div></div><button class="btn o full" style="margin-top:16px">رهگیری</button></form><hr style="border:0;border-top:1px solid var(--line);margin:24px 0"><a class="btn o full" href="#wish">${ico("heart","i s")} علاقه‌مندی‌ها${wish.size?` (${fa(wish.size)})`:""}</a><p class="protonote">نمونه اولیه: اطلاعاتی ارسال یا ذخیره نمی‌شود.</p></div></div>`;
+
+/* HAMKAR */
+const hamkar=()=>`<div class="wrap"><div class="phero" style="background:var(--navy);color:#fff"><div><span class="eyb" style="display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600">${ico("users","i s")} ویژه فروشندگان و مغازه‌داران</span><h1 style="margin-top:12px">پنل همکاران دنا همراه</h1><p style="color:#c7d2e1">قیمت عمده روزانه از واردکننده رسمی، خرید سریع از لیست و فاکتور رسمی. پس از تأیید حساب، قیمت‌های همکار برایتان باز می‌شود.</p></div>
+ <form class="calc" data-form="hamkar" style="color:var(--navy)"><b style="font-size:16px">درخواست حساب همکار</b><div class="fld"><label for="h1">نام و نام خانوادگی</label><input id="h1" required></div><div class="fld"><label for="h2">نام فروشگاه</label><input id="h2" required></div><div class="two"><div class="fld"><label for="h3">شهر</label><input id="h3" value="شیراز"></div><div class="fld"><label for="h4">موبایل</label><input id="h4" type="tel" dir="ltr" inputmode="numeric" required><span class="err">شماره را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.</span></div></div><button class="btn y full" style="margin-top:16px">ارسال درخواست</button><p class="mute" style="font-size:12px;margin:8px 0 0">نمونه اولیه: اطلاعاتی ارسال نمی‌شود.</p></form></div>
+ <section class="s"><div class="feat">${[["doc","لیست قیمت روزانه","همه مدل‌ها در یک صفحه، به‌روز با نرخ امروز"],["bolt","خرید سریع","تعداد را کنار هر مدل بزنید و یکجا سفارش دهید"],["shield","فاکتور رسمی","خرید مستقیم از واردکننده با تضمین رجیستری"],["truck","ارسال به سراسر کشور","تیپاکس و باربری، یا تحویل از انبار شیراز"]].map(([i,a,b])=>`<div>${ico(i)}<b>${a}</b><span>${b}</span></div>`).join("")}</div></section>
+ <div class="sh"><div><h2>نمونه لیست قیمت همکار</h2><p>قیمت تک‌فروشی از سایت فعلی؛ ستون همکار پس از ورود نمایش داده می‌شود.</p></div></div>
+ <div class="tbl"><table><thead><tr><th>مدل</th><th>حافظه</th><th>نسخه</th><th>قیمت تکی (تومان)</th><th>قیمت همکار</th><th>تعداد</th></tr></thead><tbody>${P.flatMap(p=>p.v.filter(v=>v.c===0).map(v=>`<tr><td>${p.sh}</td><td>${v.st?memL(v):"—"}</td><td>${p.region||"—"}</td><td>${v.p?fa(v.p):"تماس"}</td><td><span class="blur">${v.p?fa(Math.round(v.p*.97/1e5)*1e5):"—"}</span></td><td><input aria-label="تعداد" style="width:64px;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px" inputmode="numeric" disabled placeholder="—"></td></tr>`)).join("")}</tbody></table></div></div>`;
+
+/* AQSAT */
+const aqsat=()=>`<div class="wrap"><div class="phero" style="background:var(--yel)"><div><h1>خرید اقساطی گوشی از دنا همراه</h1><p>گوشی را امروز تحویل بگیرید و مبلغ را بین ۶ تا ۲۴ ماه بپردازید. نام سرویس‌های اعتباری طرف قرارداد اینجا نمایش داده می‌شود.</p><div class="provs"><span>سرویس اعتباری <small>جای لوگو</small></span><span>سرویس اعتباری <small>جای لوگو</small></span><span>سرویس اعتباری <small>جای لوگو</small></span></div></div>${calcBox("ac")}</div>
+ <section class="s"><div class="sh"><div><h2>مراحل خرید اقساطی</h2></div></div><div class="feat">${[["phone","۱. گوشی را انتخاب کنید","در صفحه محصول، روی «محاسبه اقساط» بزنید"],["split","۲. سرویس اعتباری","در مرحله پرداخت، «خرید اقساطی» را انتخاب کنید"],["check","۳. تأیید اعتبار","احراز هویت و تأیید اعتبار در سایت سرویس‌دهنده"],["truck","۴. تحویل گوشی","ارسال همان روز در شیراز یا تحویل حضوری"]].map(([i,a,b])=>`<div>${ico(i)}<b>${a}</b><span>${b}</span></div>`).join("")}</div></section>
+ <div class="tbl"><table><thead><tr><th>گوشی</th><th>قیمت نقد</th><th>۶ ماه</th><th>۱۲ ماه</th><th>۲۴ ماه</th></tr></thead><tbody>${P.filter(p=>minP(p)>=40e6).map(p=>{const m=minP(p);return `<tr><td>${p.sh}</td><td>${fa(m)}</td>${[6,12,24].map(n=>`<td>${mil(m/n)}</td>`).join("")}</tr>`}).join("")}</tbody></table></div><p class="mute" style="font-size:14px">برآورد ماهانه بدون کارمزد است. مبلغ نهایی، پیش‌پرداخت و کارمزد را سرویس اعتباری تعیین می‌کند.</p></div>`;
+
+/* SHIRAZ */
+const shiraz=()=>{const[w1,w2]=shirazWhen();return `<div class="wrap"><div class="phero" style="background:var(--soft)"><div><h1>تحویل حضوری و ارسال همان روز در شیراز</h1><p>دنا همراه در شیراز انبار و دفتر فروش دارد. سفارش‌های تا ساعت ۱۶ همان روز ارسال می‌شوند. اگر عجله دارید، حضوری تحویل بگیرید.</p><div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><a class="btn n" href="tel:${TEL}">${ico("phone","i s")} <span class="ltr">۰۷۱-۳۶۳۲۹۲۳۵</span></a><a class="btn g" href="${waLink("سلام، برای تحویل حضوری سؤال دارم")}">${ico("wa","i s")} واتساپ</a></div></div>
+ <div class="ckcard" style="background:#fff;margin:0"><h3>${ico("pin")} نشانی</h3><p style="margin:8px 0 0">فارس، شیراز، خیابان فرهنگ‌شهر (بلوار شهید رجایی)، جنب کوچه ۳۶ رجایی، ساختمان طبیعت، بلوک A، طبقه اول، واحد ۱۴</p><p class="mute" style="margin:8px 0 0">بازرگانی سانا سپهر ایرانیان، کد پستی <span class="ltr">۷۱۸۷۶۶۷۱۳۹</span></p><p style="margin:8px 0 0"><b style="color:var(--grn)">ارسال ${w1}: ${w2}</b></p></div></div>
+ <section class="s"><div class="sh"><div><h2>تحویل حضوری در سه قدم</h2></div></div><div class="feat" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["cart","سفارش آنلاین","در مرحله ارسال، «تحویل حضوری از فروشگاه» را انتخاب کنید"],["chat","پیامک آماده‌بودن","وقتی سفارش آماده شد، پیامک می‌گیرید"],["store","مراجعه و تحویل","با کد سفارش و کارت ملی مراجعه کنید و گوشی را جلوی خودتان چک کنید"]].map(([i,a,b])=>`<div>${ico(i)}<b>${a}</b><span>${b}</span></div>`).join("")}</div></section></div>`};
+
+const CATN={watch:"ساعت هوشمند",buds:"هدفون و ایرباد",tablet:"تبلت",speaker:"اسپیکر",console:"کنسول بازی",acc:"لوازم جانبی"};
+const catPage=k=>CATN[k]?`<div class="wrap"><div class="crumb"><a href="#home">دنا همراه</a>${ico("chev","i s")}<span>${CATN[k]}</span></div><div class="sh"><div><h1 style="font-size:clamp(24px,2.4vw,32px)">${CATN[k]}</h1></div></div><div class="emptyst"><span class="ci">${CI[k]}</span><b>کالاهای این دسته پس از انتقال داده اضافه می‌شوند</b><p class="mute">در این نمونه اولیه فقط دسته گوشی موبایل کالا دارد. در سایت جدید، کالاهای این دسته از پایگاه داده فعلی منتقل می‌شوند.</p><a class="btn n" href="#phones">دیدن گوشی‌های موبایل</a></div></div>`:notFound();
+const notFound=()=>`<div class="wrap"><div class="okpage"><h1>صفحه پیدا نشد</h1><p class="mute">شاید نشانی تغییر کرده باشد.</p><a class="btn y" href="#home">صفحه اصلی</a></div></div>`;
+
+/* search */
+const norm=s=>String(s).toLowerCase().replace(/[٠-٩۰-۹]/g,d=>"0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)>-1?"٠١٢٣٤٥٦٧٨٩".indexOf(d):"۰۱۲۳۴۵۶۷۸۹".indexOf(d)]).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[آأإ]/g,"ا").replace(/ة/g,"ه").replace(/[ً-ٟ‌]/g,"").replace(/\s+/g," ").trim();
+const AL=[["آیفون","iphone"],["ایفون","iphone"],["اپل","apple"],["سامسونگ","samsung"],["گلکسی","galaxy"],["شیائومی","xiaomi"],["شیامی","xiaomi"],["ردمی","redmi"],["نوت","note"],["پوکو","poco"],["موتورولا","motorola"],["موتو","moto"],["نوکیا","nokia"],["پرو","pro"],["مکس","max"],["اولترا","ultra"],["گیگ","gb"]];
+/* 09xxxxxxxxx, also accepting Persian digits and +98 / 0098, or null */
+const tel09=s=>{const m=norm(s).replace(/\D/g,"").replace(/^(0098|98)(?=9\d{9}$)/,"0");return /^09\d{9}$/.test(m)?m:null};
+const IDX=P.map(p=>({p,core:norm(p.en).split(" ").slice(1).filter(w=>!/^(5g|4g|dual|sim|zaa)$/.test(w)),t:norm([p.fa,p.en,B[p.b],p.v.map(v=>v.st+"gb").join(" ")].join(" "))}));
+const expand=q=>{let s=norm(q);s=(" "+s).replace(/ اس ?(?=\d)/g," s").replace(/ (?:ای|ا) ?(?=\d)/g," a");AL.forEach(([a,b])=>{s=s.replace(new RegExp(norm(a),"g")," "+b+" ")});return s.split(" ").filter(Boolean)};
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 2;let d=0,i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}d++;if(d>1)return 2;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)};
+const search=q=>{const w=expand(q);if(!w.length)return [];const num=/\d/.test(w.join(""));return IDX.map(({p,t,core})=>{const tw=t.split(" "),tc=t.replace(/ /g,"");let sc=0;for(const x of w){if(t.includes(x)||(x.length>3&&tc.includes(x)))sc+=2;else if(x.length>3&&tw.some(y=>lev(x,y)<=1))sc+=1;else return null}/* when a model number is typed, the closest model name wins: "Note 17 Pro" before "Note 17 Pro Max" */
+ const extra=num?core.filter(c=>!w.some(x=>x===c||x.includes(c))).length:0;return [p,sc,extra]}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(a=>a[0])};
+const sdrop=q=>{if(!q.trim())return `<h6>جستجوهای پرطرفدار</h6><div class="tags">${["آیفون ۱۷","گلکسی A57","ردمی نوت ۱۷","S26 Ultra","موتورولا"].map(t=>`<button type="button" data-act="qset" data-q="${t}">${t}</button>`).join("")}</div>`;
+ const r=search(q),brands=[...new Set(r.map(p=>p.b))];
+ if(!r.length)return `<div class="empty"><b>نتیجه‌ای برای «${q.replace(/[<>&"]/g,"")}» پیدا نشد.</b><br><span class="mute">املای دیگری امتحان کنید یا بپرسید:</span><div style="display:flex;gap:8px;margin-top:8px"><a class="btn n sm" href="tel:${TEL}">${ico("phone","i s")} تماس</a><a class="btn g sm" href="${waLink("سلام، دنبال این گوشی هستم: "+q)}">${ico("wa","i s")} واتساپ</a></div></div>`;
+ return `${brands.length?`<h6>دسته‌ها</h6>${brands.map(b=>`<a class="sr2" href="#phones" data-brand="${b}"><span class="t">گوشی ${B[b]} <span class="mute">(${fa(P.filter(p=>p.b===b).length)} مدل)</span></span>${ico("chev","i s")}</a>`).join("")}`:""}<h6>کالاها</h6>${r.slice(0,6).map(p=>`<a class="sr2" href="#p-${p.id}"><img src="img/p/${p.id}.webp" alt=""><span class="t">${p.sh}<br><span class="mute" style="font-size:12px">${p.reg}${p.v[0].st?"، از "+fd(Math.min(...p.v.map(v=>v.st)))+" گیگ":""}</span></span><span class="pr">${minP(p)?mil(minP(p)):"تماس"}</span></a>`).join("")}`};
+
+/* router */
+let timer,cdT;
+const closeMenu=()=>{$("#mm").classList.remove("open");$("#mm>button").setAttribute("aria-expanded","false")};
+const closeSearch=()=>{$("#sbox").classList.remove("open");if($("#sheet").classList.contains("msearch"))closeSheet()};
+const route=()=>{closeMenu();const h=(location.hash||"#home").slice(1);clearInterval(timer);clearInterval(cdT);closeSheet();$("#sbox").classList.remove("open");$("#stickyp").classList.remove("on");pio&&pio.disconnect();
+ document.body.classList.toggle("nobn",h.startsWith("p-")||h==="checkout");
+ let html;if(h==="home"||!h)html=home();else if(h==="phones")html=phones();else if(h.startsWith("p-"))html=product(h.slice(2));else if(h==="cart")html=cartPage();else if(h==="checkout")html=ckPage();else if(h==="ok")html=okPage();else if(h==="account")html=account();else if(h==="wish")html=wishPage();else if(h==="hamkar")html=hamkar();else if(h==="aqsat")html=BNPL?aqsat():notFound();else if(h.startsWith("c-"))html=catPage(h.slice(2));else if(h==="shiraz")html=shiraz();else html=notFound();
+ $("#app").innerHTML=html;
+ if(h.startsWith("p-")&&byId[h.slice(2)])afterPdp(byId[h.slice(2)]);
+ if(h==="home"||!h)afterHome();
+ if(h==="checkout")otpTick();
+ $$(".calc[data-calc]").forEach(runCalc);
+ $$("#bnav [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===(h.startsWith("p-")||h.startsWith("c-")?"phones":h==="wish"?"account":h||"home")));
+ if(goTo){const t=document.getElementById(goTo);goTo=null;if(t){setTimeout(()=>t.scrollIntoView({block:"start"}),30);return}}
+ scrollTo(0,0)};
+let goTo=null;
+const afterHome=()=>{const tr=$("#track"),sl=$$(".slide"),dots=$$("#dots button");let cur=0,vis=true,hov=false;
+ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&x.intersectionRatio>.6){cur=sl.indexOf(x.target);dots.forEach((d,i)=>d.classList.toggle("on",i===cur))}}),{root:tr,threshold:[.6]});sl.forEach(s=>io.observe(s));
+ const vio=new IntersectionObserver(e=>{vis=e[0].intersectionRatio>.5},{threshold:[0,.5,1]});vio.observe(tr);
+ tr.addEventListener("pointerenter",()=>hov=true);tr.addEventListener("pointerleave",()=>hov=false);
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{if(vis&&!hov&&document.visibilityState==="visible"){const n=(cur+1)%sl.length;tr.scrollTo({left:sl[n].offsetLeft-sl[0].offsetLeft,behavior:"smooth"})}},6000);
+ const cd=$("#cd");const tick=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);let s=Math.max(0,Math.floor((e-n)/1000));const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;cd.innerHTML=[[hh,"ساعت"],[mm,"دقیقه"],[ss,"ثانیه"]].map(([v,l])=>`<div><b>${fd(String(v).padStart(2,"0"))}</b><small>${l}</small></div>`).join("")};tick();cdT=setInterval(tick,1000)};
+
+/* events */
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a,button,[data-act]");if(!a)return;
+ if(a.hasAttribute("data-stop"))e.stopPropagation();
+ if(a.hasAttribute("data-soon")){e.preventDefault();toast("این بخش در نمونه اولیه آماده نشده است؛ فعلاً گوشی‌ها را ببینید.");return}
+ const href=a.getAttribute("href");
+ if(href&&href===location.hash){closeSearch();closeMenu()}/* no hashchange will fire */
+ if(a.dataset.var!=null){const id=href.slice(3),k=+a.dataset.var;S={id,c:byId[id].v[k].c,k,tab:"intro"}}
+ if(href==="#phones"){resetF();if(a.dataset.brand)F.b.add(a.dataset.brand);if(a.dataset.price)F.pr=+a.dataset.price;if(a.dataset.st)F.st.add(+a.dataset.st);if(location.hash==="#phones"){e.preventDefault();route()}}
+ if(a.dataset.go){const g=a.dataset.go,t=document.getElementById(g);e.preventDefault();if(t){t.scrollIntoView({behavior:"smooth",block:"start"});$$("#ptabs a").forEach(x=>x.classList.toggle("on",x.dataset.go===g))}else{goTo=g;if(location.hash===href)route();else location.hash=href}return}
+ const act=a.dataset.act;if(!act)return;
+ const p=byId[S.id];
+ switch(act){
+  case "slide":{const tr=$("#track"),sl=$$(".slide");tr.scrollTo({left:sl[+a.dataset.i].offsetLeft-sl[0].offsetLeft,behavior:"smooth"});break}
+  case "rail":{const r=document.getElementById(a.dataset.r);r.scrollBy({left:+a.dataset.d*r.clientWidth*.8,behavior:"smooth"});break}
+  case "resend":{CK.sent=Date.now();$$("[data-otp]").forEach(i=>i.value="");$("[data-otp='0']").focus();otpTick();toast("کد تأیید دوباره ارسال شد (نمونه)");break}
+  case "unwish":{const n=byId[a.dataset.id];wish.delete(n.id);save();syncCnt();const y=scrollY;route();scrollTo(0,y);toast(`${n.sh} از علاقه‌مندی‌ها حذف شد`);break}
+  case "mm":a.setAttribute("aria-expanded",$("#mm").classList.toggle("open"));break;
+  case "star":a.parentElement.querySelectorAll("button").forEach(b=>{const n=+b.dataset.n;b.classList.toggle("on",n<=+a.dataset.n);b.setAttribute("aria-pressed",n===+a.dataset.n)});break;
+  case "brand":{const k=a.dataset.k;F.b.has(k)?F.b.delete(k):F.b.add(k);refreshPlp();break}
+  case "sort":F.sort=a.dataset.k;refreshPlp();break;
+  case "rmf":{const k=a.dataset.k,v=a.dataset.v;if(k==="pr")F.pr=null;else if(k==="today"||k==="avail")F[k]=false;else F[k].delete(k==="b"||k==="net"?v:+v);refreshPlp();break}
+  case "clrall":resetF();refreshPlp();break;
+  case "clrpr":F.pr=null;refreshPlp();break;
+  case "mfilter":openSheet("bsheet fsheet",`<div class="shh">فیلترها<button type="button" data-act="close" aria-label="بستن">${ico("x")}</button></div><div class="shb" style="padding:0">${facets()}</div><div class="shf"><button type="button" class="btn n" style="flex:1" data-act="close">نمایش ${fa(P.filter(match).length)} کالا</button><button type="button" class="btn o" data-act="clrall">حذف همه</button></div>`);break;
+  case "close":closeSheet();break;
+  case "col":{const i=+a.dataset.i,v=curV();S.c=i;S.k=pick(p,i,v.st,v.ram);refreshPdp();break}
+  case "mem":{S.k=pick(p,S.c,+a.dataset.st,+a.dataset.ram);refreshPdp();break}
+  case "add":{if(!curV().p)break;const ok=addCart(S.id,S.k);refreshBuy();toast(!ok?`حداکثر ${fa(MAXQ)} عدد از هر کالا، <a href="#cart">مشاهده سبد</a>`:`${ico("check","i s")} ${p.sh} به سبد اضافه شد، <a href="#cart">مشاهده سبد</a>`);break}
+  case "q":{const it=inCart(S.id,S.k);setQ(S.id,S.k,it.q+ +a.dataset.d);refreshBuy();break}
+  case "cq":{const it=inCart(a.dataset.id,+a.dataset.k);setQ(a.dataset.id,+a.dataset.k,it.q+ +a.dataset.d);const y=scrollY;route();scrollTo(0,y);break}
+  case "wish":{wish.has(S.id)?wish.delete(S.id):wish.add(S.id);save();syncCnt();a.classList.toggle("on");toast(wish.has(S.id)?`به علاقه‌مندی‌ها اضافه شد، <a href="#wish">مشاهده</a>`:"از علاقه‌مندی‌ها حذف شد");break}
+  case "share":{const u=location.href;navigator.clipboard?.writeText(u).then(()=>toast("پیوند کپی شد"),()=>toast("پیوند: "+u));break}
+  case "notify":openSheet("modal",`<div class="shh">اطلاع‌رسانی<button type="button" data-act="close" aria-label="بستن">${ico("x")}</button></div><div class="shb"><p style="margin:0 0 8px">وقتی ${p?p.sh:"این کالا"} موجود شد یا قیمتش تغییر کرد، با پیامک خبرتان می‌کنیم.</p><form data-form="notify"><div class="fld"><label for="nf">شماره موبایل</label><input id="nf" type="tel" dir="ltr" inputmode="numeric" placeholder="09xx xxx xxxx"><span class="err">شماره را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.</span></div><button class="btn n full" style="margin-top:12px">خبرم کن</button></form></div>`);break;
+  case "bnpl":{BNPL=!BNPL;try{localStorage.setItem("dh-bnpl",BNPL?"1":"0")}catch(e){}if(!BNPL&&CK.pay==="bnpl")CK.pay="gw";syncBnpl();route();toast(BNPL?"ماژول خرید اقساطی روشن شد":"ماژول خرید اقساطی خاموش شد");break}
+  case "soon":toast("مقایسه گوشی‌ها در نسخه بعدی اضافه می‌شود.");break;
+  case "instl":openSheet("modal",`<div class="shh">محاسبه اقساط<button type="button" data-act="close" aria-label="بستن">${ico("x")}</button></div><div class="shb">${calcBox("mc")}</div>`);const sel=$("#mc-p");if(sel&&[...sel.options].some(o=>o.value===S.id))sel.value=S.id;runCalc($("[data-calc=mc]"));break;
+  case "months":{const box=a.closest(".calc");box.querySelectorAll(".mrow button").forEach(b=>b.classList.toggle("on",b===a));runCalc(box);break}
+  case "msearch":openSheet("msearch",`<div class="shh" style="gap:8px"><div class="sbox open" style="flex:1"><label class="in"><svg class="i"><use href="#i-search"/></svg><input id="mq" type="search" autocomplete="off" placeholder="جستجوی گوشی، برند یا مدل…"></label></div><button type="button" data-act="close" aria-label="بستن">${ico("x")}</button></div><div class="shb"><div class="sdrop" id="msd">${sdrop("")}</div></div>`);break;
+  case "qset":{const inp=$("#mq")||$("#q");inp.value=a.dataset.q;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();break}
+  case "ckgo":e.preventDefault();CK.step=+a.dataset.s;route();break;
+  case "pay-now":lastOrder={id:String(Date.now()).slice(-6),ship:shipL(CK.ship),mob:CK.mob};cart=[];CK.step=1;save();syncCnt();location.hash="#ok";break;
+ }
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.f){const k=t.dataset.f;if(k==="today"||k==="avail")F[k]=t.checked;else if(k==="pr")F.pr=+t.value;else{const v=k==="b"||k==="net"?t.value:+t.value;t.checked?F[k].add(v):F[k].delete(v)}refreshPlp()}
+ if(t.dataset.act==="calc")runCalc(t.closest(".calc"));
+ if(t.dataset.act==="ship"){CK.ship=t.value;const y=scrollY;route();scrollTo(0,y)}
+ if(t.dataset.act==="pay")CK.pay=t.value;
+ if(t.id==="city"){const o=t.value===OTHER;$("#fcity2").hidden=!o;if(o)$("#city2").focus()}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q"||t.id==="mq"){const d=t.id==="q"?$("#sdrop"):$("#msd");d.innerHTML=sdrop(t.value);if(t.id==="q")$("#sbox").classList.add("open")}
+ if(t.id==="mob"&&CK.mob){const same=tel09(t.value)===CK.mob;$("#otpw").style.display=same?"":"none";$("#mobbtn").textContent=same?"تأیید و ادامه":"ارسال کد تأیید"}
+ if(t.closest(".fld.bad"))t.closest(".fld").classList.remove("bad");
+ if(t.dataset.otp!=null){t.value=norm(t.value).replace(/\D/g,"").slice(-1);if(t.value){const n=t.parentElement.querySelector(`[data-otp="${+t.dataset.otp+1}"]`);n&&n.focus()}}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeSheet();closeMenu();$("#sbox").classList.remove("open")}
+ if((e.target.id==="q"||e.target.id==="mq")&&e.key==="Enter"){const f=search(e.target.value)[0];if(f){e.target.blur();closeSearch();location.hash="#p-"+f.id}}
+ if(e.target.dataset.otp!=null&&e.key==="Backspace"&&!e.target.value){const pv=e.target.parentElement.querySelector(`[data-otp="${+e.target.dataset.otp-1}"]`);pv&&pv.focus()}
+});
+$("#q").addEventListener("focus",()=>{$("#sdrop").innerHTML=sdrop($("#q").value);$("#sbox").classList.add("open")});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#sbox"))$("#sbox").classList.remove("open");if(!e.target.closest("#mm"))closeMenu()});
+$("#mm").addEventListener("focusout",e=>{if(e.relatedTarget&&!$("#mm").contains(e.relatedTarget))closeMenu()});
+$("#ov").addEventListener("click",closeSheet);
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,k=f.dataset.form;
+ if(k==="mob"){const m=tel09($("#mob").value);if(m!==CK.mob){/* first number, or an edited one: send a new code */if(!m){$("#fmob").classList.add("bad");return}CK.mob=m;CK.ok=false;CK.sent=Date.now();route();setTimeout(()=>{const o=$("[data-otp='0']");o&&o.focus()},50);toast("کد تأیید ارسال شد (نمونه)");return}
+  const code=$$("[data-otp]").map(i=>i.value).join("");if(code.length<5){toast("کد ۵ رقمی را کامل وارد کنید");return}CK.ok=true;CK.step=2;route();return}
+ if(k==="addr"){CK.name=$("#nm").value.trim();const was=CK.city;CK.city=$("#city").value;CK.addr=$("#ad").value.trim();CK.post=$("#pc").value;CK.city2=CK.city===OTHER?$("#city2").value.trim():"";if(CK.city===OTHER&&!CK.city2){$("#fcity2").classList.add("bad");$("#city2").focus();return}if(!CK.name||!CK.addr)return;if(CK.city!=="شیراز")CK.ship="po";else if(was!=="شیراز")CK.ship="sh";CK.step=3;route();return}
+ if(k==="rv"&&!f.querySelector(".stars .on")){toast("لطفاً امتیاز خود را با ستاره‌ها انتخاب کنید");return}
+ if(k==="rv"||k==="qa"){f.reset();f.querySelectorAll(".stars button").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")});toast(k==="rv"?"نظر شما ثبت شد و پس از بررسی نمایش داده می‌شود (نمونه)":"پرسش شما ثبت شد؛ پاسخ را پیامک می‌کنیم (نمونه)");return}
+ const badTel=s=>{const i=$(s),bad=!tel09(i.value);i.closest(".fld").classList.toggle("bad",bad);if(bad)i.focus();return bad};
+ if(k==="notify"){if(badTel("#nf"))return;closeSheet();toast("ثبت شد؛ با پیامک خبرتان می‌کنیم (نمونه)");return}
+ if(k==="hamkar"){if(badTel("#h4"))return;f.reset();toast("درخواست شما ثبت شد؛ کارشناس همکاران تماس می‌گیرد (نمونه)");return}
+ if(k==="login"||k==="track"){toast("در نمونه اولیه، ورود و رهگیری فعال نیست.");return}
+});
+let rt;addEventListener("hashchange",route);
+addEventListener("scroll",()=>{const t=$("#ptabs");if(!t)return;cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{let on="intro";["intro","spec","rv","qa"].forEach(k=>{const s=document.getElementById(k);if(s&&s.getBoundingClientRect().top<220)on=k});t.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.go===on))})},{passive:true});
+syncBnpl();syncCnt();route();
+}
+</script>
+</body>
+</html>
