@@ -247,13 +247,13 @@ section.s{padding-block:clamp(24px,3vw,40px)}
 .deal h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.25}
 .deal .lb{display:inline-flex;gap:8px;align-items:center;color:var(--yel);font-weight:600;font-size:14px;margin-bottom:8px}
 .deal .sp2{font-size:14px;color:#c7d2e1;margin-top:8px}
-.cd{display:flex;gap:8px;direction:ltr;justify-content:flex-end;margin-bottom:16px}
+.cd{display:flex;gap:8px;direction:ltr;justify-content:flex-start;margin-bottom:16px}
 .cd div{background:rgba(255,255,255,.1);border-radius:12px;min-width:62px;padding:8px 8px;text-align:center}
 .cd b{display:block;font-size:24px;font-weight:600;line-height:1.1}
 .cd small{font-size:12px;color:#c7d2e1}
 .deal .pz{text-align:left}
 .deal .pz s{color:#9fb0c9}
-.deal .pz em{font-style:normal;background:var(--red);border-radius:8px;padding:1px 8px;font-weight:600;font-size:14px;margin-inline-start:8px}
+.deal .pz em{font-style:normal;background:var(--red);border-radius:8px;padding:1px 8px;font-weight:600;font-size:14px;margin-inline:8px}
 .deal .pz b{display:block;font-size:clamp(24px,2.8vw,40px);font-weight:600;margin:4px 0 12px}
 
 /* bands */
@@ -268,11 +268,15 @@ section.s{padding-block:clamp(24px,3vw,40px)}
 .b2{background:#cfe9e4;color:#0b3b36}
 
 .budget{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bud{border:1.5px solid var(--line);border-radius:16px;padding:16px 16px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.bud{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:center;gap:16px;transition:border-color .15s}
+.bud .ci{flex:none;width:72px;height:72px;border-radius:16px;background:var(--soft);display:grid;place-items:center}
+.bud .ci svg{width:52px;height:52px;fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bud .ci svg .f{fill:var(--yel);stroke:none}
+.bud .tx{display:flex;flex-direction:column;line-height:1.6}
 .bud:hover{border-color:var(--navy)}
-.bud small{color:var(--mute);font-size:12px}
+.bud small{color:var(--mute);font-size:14px}
 .bud b{font-size:20px;font-weight:600}
-.bud span{font-size:12px;color:var(--navy3);font-weight:600;margin-top:8px}
+.bud .n{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--navy3);font-weight:600;margin-top:4px}
 .brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .brand{border:1px solid var(--line);border-radius:16px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:20px;letter-spacing:.02em}
 .brand small{font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
@@ -552,6 +556,7 @@ details.fg[open] summary svg{transform:rotate(180deg)}
 
 /* responsive */
 @media (max-width:1100px){
+ .budget{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
  .cats::-webkit-scrollbar{display:none}
  .cat{scroll-snap-align:start}
@@ -581,7 +586,6 @@ details.fg[open] summary svg{transform:rotate(180deg)}
  .toolbar{flex-wrap:nowrap;overflow-x:auto}
  .pair,.reg2,.aqsat,.hamb,.shop,.phero{grid-template-columns:minmax(0,1fr)}
  .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
- .budget{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cartg{grid-template-columns:minmax(0,1fr)}
  .sumbox{position:static}
  .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -656,6 +660,9 @@ details.fg[open] summary svg{transform:rotate(180deg)}
  footer .cols{grid-template-columns:minmax(0,1fr)}
  .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
  .brand{height:70px;font-size:16px}
+ .bud{flex-direction:column;align-items:flex-start;gap:8px}
+ .bud .ci{width:56px;height:56px;border-radius:12px}
+ .bud .ci svg{width:42px;height:42px}
  .feat{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -897,6 +904,13 @@ tablet:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy
 speaker:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="18" y="7" width="28" height="50" rx="8"/><circle cx="32" cy="38" r="9"/><circle cx="32" cy="38" r="2"/><circle cx="32" cy="18.5" r="3"/></svg>`,
 console:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><path d="M21 21h22c6 0 10 4 11 10l2.2 11c1 6-5.5 9-9.4 4.8L42 41H22l-4.8 5.8C13.3 51 6.8 48 7.8 42L10 31c1-6 5-10 11-10z"/><path d="M20 28v8M16 32h8"/><circle cx="42" cy="29.5" r="1.6"/><circle cx="46.5" cy="34" r="1.6"/></svg>`,
 acc:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="40" cy="24" r="12"/><rect x="9" y="26" width="20" height="22" rx="4"/><path d="M15 26v-6M23 26v-6M19 48v3c0 4 3 6 7 6h8c5 0 9-3 9-8V24"/><rect x="39" y="10" width="8" height="14" rx="2"/></svg>`};
+/* price tiers, in the same order as BANDS */
+const dot='<circle class="f" cx="40" cy="24" r="12"/>',tierSvg=d=>`<svg viewBox="0 0 64 64" aria-hidden="true">${dot}${d}</svg>`;
+const TIERS=[
+["اقتصادی",tierSvg('<path d="M12 15a3 3 0 0 1 3-3h17l20 20a4 4 0 0 1 0 5.6L37.600 52a4 4 0 0 1-5.600 0L12 32z"/><circle cx="23" cy="23" r="3.500"/>')],
+["میان‌رده",tierSvg('<rect x="19" y="7" width="26" height="50" rx="5"/><path d="M26 42v-6M32 42V30M38 42V23M29 51.500h6"/>')],
+["پرچمدارکش",tierSvg('<rect x="19" y="7" width="26" height="50" rx="5"/><path d="M34 17l-8 15h6l-2 12 8-15h-6zM29 51.500h6"/>')],
+["پرچمدار",tierSvg('<path d="M10 22l11 9 11-18 11 18 11-9-5 25H15zM16 54h32"/><circle cx="32" cy="38" r="2.500"/>')]];
 const CATS=[["گوشی موبایل","phone",""],["ساعت هوشمند","watch",1],["هدفون و ایرباد","buds",1],["تبلت","tablet",1],["اسپیکر","speaker",1],["کنسول بازی","console",1],["لوازم جانبی","acc",1]];
 
 const rail=(id,title,sub,list,more)=>`<section class="s"><div class="wrap"><div class="sh"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div><span class="sp"></span>${more?`<a class="lnk" href="#phones" ${more}>همه ${ico("chev","i s")}</a>`:""}<div class="arr"><button type="button" class="arrb" data-act="rail" data-d="1" data-r="${id}" aria-label="قبلی">${ico("chevr","i s")}</button><button type="button" class="arrb" data-act="rail" data-d="-1" data-r="${id}" aria-label="بعدی">${ico("chev","i s")}</button></div></div><div class="rail" id="${id}">${list.map(p=>card(p)).join("")}</div></div></section>`;
@@ -943,7 +957,7 @@ ${rail("r1","گوشی‌های سامسونگ","همه رجیستر شده با 
 
 ${rail("r2","گوشی‌های شیائومی و پوکو","ردمی، ردمی نوت و پوکو با گارانتی شرکتی",P.filter(p=>p.b==="xiaomi"),'data-brand="xiaomi"')}
 
-<section class="s"><div class="wrap"><div class="sh"><div><h2>گوشی به اندازه بودجه</h2><p>از گوشی ساده تا پرچمدار</p></div></div><div class="budget">${[["تا ۵۰ میلیون",0],["۵۰ تا ۱۰۰ میلیون",1],["۱۰۰ تا ۲۰۰ میلیون",2],["بالای ۲۰۰ میلیون",3]].map(([t,i])=>`<a class="bud" href="#phones" data-price="${i}"><small>گوشی</small><b>${t}</b><span>${fa(P.filter(p=>p.v.some(v=>inBand(v.p,i))).length)} مدل ${ico("chev","i s")}</span></a>`).join("")}</div></div></section>
+<section class="s"><div class="wrap"><div class="sh"><div><h2>گوشی به اندازه بودجه</h2><p>از اقتصادی تا پرچمدار</p></div></div><div class="budget">${TIERS.map(([t,svg],i)=>`<a class="bud" href="#phones" data-price="${i}"><span class="ci">${svg}</span><span class="tx"><b>${t}</b><small>${BANDL[i]} تومان</small><span class="n">${fa(P.filter(p=>p.v.some(v=>inBand(v.p,i))).length)} مدل ${ico("chev","i s")}</span></span></a>`).join("")}</div></div></section>
 
 ${rail("r3","زیر ۷۰ میلیون تومان","گوشی‌های اقتصادی با گارانتی",P.filter(p=>p.v.some(v=>inBand(v.p,4))),'data-price="4"')}
 
