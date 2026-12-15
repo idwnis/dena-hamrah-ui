@@ -1,0 +1,111 @@
+/* overlays */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,21,47,.45);
+  z-index: 80;
+  display: none;
+}
+.overlay.is-active {
+  display: block;
+}
+.sheet {
+  position: fixed;
+  z-index: 90;
+  background: #fff;
+  display: none;
+  flex-direction: column;
+}
+.sheet.is-active {
+  display: flex;
+}
+.modal {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(480px,94vw);
+  border-radius: 20px;
+  max-height: 90vh;
+  overflow: auto;
+}
+.bottom-sheet {
+  inset-inline: 0;
+  bottom: 0;
+  border-radius: 20px 20px 0 0;
+  max-height: 86vh;
+}
+.sheet .sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 16px;
+}
+.sheet .sheet-body {
+  padding: 16px 16px;
+  overflow: auto;
+}
+.sheet .sheet-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+}
+.mobile-search {
+  inset: 0;
+  border-radius: 0;
+}
+.mobile-search .search-box {
+  max-width: none;
+}
+.mobile-search .search-panel {
+  position: static;
+  display: block;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 0;
+  max-height: none;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%,140%);
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  transition: transform .25s;
+  box-shadow: 0 14px 30px -10px rgba(0,21,47,.6);
+  max-width: 92vw;
+}
+.toast:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;
+}
+.toast.is-active {
+  transform: translate(-50%,0);
+}
+.toast a {
+  color: var(--yellow);
+  font-weight: 600;
+}
+.bottom-nav {
+  display: none;
+}
+.prototype-note {
+  background: #fff8d6;
+  border: 1px solid #f2dc7e;
+  color: #5a4500;
+  font-size: 12px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-top: 16px;
+}

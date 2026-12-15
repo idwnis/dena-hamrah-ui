@@ -1,0 +1,123 @@
+/* compare, partner list, articles */
+.compare-bar {
+  display: flex;
+  gap: 24px;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.compare-bar .field {
+  flex: 1;
+  min-width: 240px;
+}
+.compare-table th {
+  position: relative;
+  vertical-align: top;
+  min-width: 150px;
+}
+.compare-table tbody th {
+  min-width: 120px;
+  width: 140px;
+  color: var(--muted);
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+}
+.compare-table thead img,
+.compare-table thead .product-icon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 8px;
+}
+.compare-table .compare-remove {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.bulk-quantity {
+  width: 64px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 8px;
+  text-align: center;
+}
+.bulk-quantity[disabled] {
+  background: var(--soft);
+}
+.bulk-bar {
+  position: sticky;
+  bottom: 16px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px 20px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+}
+.bulk-bar .btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.article {
+  max-width: 760px;
+  margin: 8px 0 24px;
+}
+.article h1 {
+  font-size: clamp(24px,3vw,32px);
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.article h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+.article .lead {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.article li {
+  margin: 4px 0;
+}
+.article-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.article-list a {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.article-list a:hover {
+  border-color: var(--navy);
+}
+.article-list b {
+  font-size: 18px;
+}
+.article-list span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.article-list .link {
+  color: var(--navy-light);
+  margin-top: 8px;
+}
